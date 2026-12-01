@@ -69,14 +69,14 @@ class FlowTests(unittest.TestCase):
                 n = len(api.texts()); b.handle(cb("L:" + l["id"]))
                 self.assertGreater(len(api.texts()), n)
     def test_placeholder_lesson_honest(self):
-        b, api, *_ = make(); b.handle(cb("L:sarf-3"))
+        b, api, *_ = make(); b.lessons.pop("fr-10", None); b.handle(cb("L:fr-10"))
         self.assertIn("قيد الإعداد", api.texts()[-1])
-        self.assertIn("S:sarf", json.dumps(api.last_markup()))
+        self.assertIn("S:fr", json.dumps(api.last_markup()))
     def test_jump_straight_to_part_5_and_quiz(self):
         b, api, *_ = make(); b.handle(cb("P:tafsir-1:5")); b.handle(cb("Q:tafsir-1:5"))
         self.assertIn("سؤال 1 من 3", api.texts()[-1])
     def test_unknown_subject_and_lesson(self):
-        b, api, *_ = make(); b.handle(cb("S:zzz")); b.handle(cb("L:zzz-1")); b.handle(cb("P:sarf-3:1"))
+        b, api, *_ = make(); b.handle(cb("S:zzz")); b.handle(cb("L:zzz-1")); b.handle(cb("P:zzz-1:1"))
         self.assertTrue(all("بوت الدروس" in t for t in api.texts()))
     def test_group_ignored(self):
         b, api, *_ = make()
