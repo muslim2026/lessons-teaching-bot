@@ -2,7 +2,7 @@
 """Write the spoken script of every part (the exact text read aloud) to audio_scripts/."""
 import json, os, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-lesson = json.load(open(os.path.join(root, "content", sys.argv[1] if len(sys.argv) > 1 else "lesson1.json"), encoding="utf-8"))
+lesson = json.load(open(os.path.join(root, "content", "lessons", sys.argv[1] if len(sys.argv) > 1 else "tafsir-1.json"), encoding="utf-8"))
 out = os.path.join(root, "audio_scripts", lesson["id"])
 os.makedirs(out, exist_ok=True)
 for p in lesson["parts"]:

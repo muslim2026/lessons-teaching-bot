@@ -2,19 +2,15 @@
 
 A ready Telegram bot (no AI at runtime) that teaches lessons in Arabic. For each lesson part it sends a full written explanation, the same explanation as a voice note, then a short easy quiz (3 questions) to check understanding. Everything is pre-written and packaged with the bot.
 
-## Lesson 1 (included)
-"سبق السلف في علم التفسير", from the tafsir course file (chapter 1, question 1, pages 3 to 5). Five parts:
-1. Origins: the companions, the successors, the successors' followers
-2. Transmission and early writing: Said ibn Jubayr and Mujahid
-3. Eight scholars who wrote or dictated tafsir
-4. The three stages of tafsir writing
-5. The linguists appear, and the three conclusions
+## Structure (free navigation)
+`/start` shows the 7 subjects (sarf, logic, arud, moroc, crit, fr, tafsir). Pick a subject to see all its lessons (65 in total, titles from the platform's quiz boxes), and open any lesson in any order. Inside a lesson, jump to any part. A part is: written explanation, voice explanation, 3-question quiz. Nothing forces an order.
+
+`content/catalog.json` lists subjects and lessons; a lesson with `"file"` set has full content in `content/lessons/<id>.json`, others show a "being prepared" screen. Ready now: `tafsir-1` (سبق السلف وتدوين التفسير, 5 parts, voice included).
 
 ## What users see
-- `/start`: lesson menu. Pick a lesson, then a part.
-- Part: text explanation, voice explanation, then "start quiz".
-- Quiz: one question per message with answer buttons, instant feedback with the reason, score at the end, then next part, replay, or retake.
-- `/progress`: best score per part. Progress is kept in SQLite.
+- Menu, subject page (🎧 ready, 🔜 being prepared, ✅ all parts tested), lesson page, parts.
+- Quiz: one question per message, instant feedback with reason, score, then next part / replay / retake.
+- `/progress`: best score per tested part. Progress is kept in SQLite.
 - Works in private chats only.
 
 ## Run
@@ -30,7 +26,7 @@ One process only (long polling). Never commit the token. Keep `DATA_DIR` on dura
 Spoken scripts are in `audio_scripts/<lesson>/partN.txt` (made by `scripts/make_audio_scripts.py`). Voice files live in `audio/<lesson>/partN.ogg` (OGG/Opus; use `scripts/wav_to_ogg.sh` to convert a WAV). If a file is missing the bot sends the text only. The first upload is cached by Telegram file id.
 
 ## Add a lesson
-Add `content/lessonN.json` in the same shape as `lesson1.json`, generate scripts, add audio.
+Add `content/lessons/<subject>-<n>.json` (same shape as `tafsir-1.json`), set its `file` in `catalog.json`, run `scripts/make_audio_scripts.py <file>`, add `audio/<id>/partN.ogg`.
 
 ## Test
 ```sh

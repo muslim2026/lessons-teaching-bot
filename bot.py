@@ -30,12 +30,20 @@ log = logging.getLogger("lessons-teaching-bot")
 
 
 # ---------------------------------------------------------------- content
-def load_lessons(content_dir=CONTENT_DIR):
-    lessons = []
-    for path in sorted(glob.glob(os.path.join(content_dir, "lesson*.json"))):
-        with open(path, encoding="utf-8") as f:
-            lessons.append(json.load(f))
-    return lessons
+def load_catalog(content_dir=CONTENT_DIR):
+    """Return (subjects, lessons). subjects: list from catalog.json with each lesson's
+    'ready' flag; lessons: dict id -> full lesson content for authored lessons."""
+    with open(os.path.join(content_dir, "catalog.json"), encoding="utf-8") as f:
+        subjects = json.load(f)["subjects"]
+    lessons = {}
+    for s in subjects:
+        for l in s["lessons"]:
+            l["ready"] = False
+            if l.get("file"):
+                with open(os.path.join(content_dir, l["file"]), encoding="utf-8") as f:
+                    lessons[l["id"]] = json.load(f)
+                l["ready"] = True
+    return subjects, lessons
 
 
 def split_text(paragraphs, limit=MAX_TEXT):
@@ -224,11 +232,12 @@ def kb(rows):
 
 
 class LessonsBot:
-    def __init__(self, api, store, lessons, audio_dir=AUDIO_DIR):
+    def __init__(self, api, store, catalog, audio_dir=AUDIO_DIR):
         self.api = api
         self.store = store
-        self.lessons = {l["id"]: l for l in lessons}
-        self.order = [l["id"] for l in lessons]
+        self.subjects, self.lessons = catalog
+        self.subject_by_id = {s["id"]: s for s in self.subjects}
+        self.subject_of = {l["id"]: s["id"] for s in self.subjects for l in s["lessons"]}
         self.audio_dir = audio_dir
 
     # -- helpers
@@ -253,18 +262,51 @@ class LessonsBot:
 
     # -- screens
     def home(self, chat_id):
-        rows = [[(l["title"], "L:%s" % lid)] for lid, l in self.lessons.items()]
+        rows = []
+        for s in self.subjects:
+            ready = sum(1 for l in s["lessons"] if l["ready"])
+            rows.append([("%s (%d دروس)" % (s["name"], len(s["lessons"])), "S:%s" % s["id"])])
         rows.append([("تقدمي", "PR")])
         self.send(
             chat_id,
-            "أهلًا بك في بوت الدروس.\n\nهنا تتعلم درسًا بعد درس: شرح مكتوب كامل، وشرح صوتي، ثم اختبار بسيط بعد كل جزء للتأكد من الفهم.\n\nاختر الدرس:",
+            "أهلًا بك في بوت الدروس.\n\nاختر المادة، ثم اختر أي درس تريده وبأي ترتيب. كل درس مقسم إلى أجزاء: شرح مكتوب كامل، وشرح صوتي، ثم اختبار بسيط للتأكد من الفهم.\n\nالمواد:",
+            kb(rows),
+        )
+
+    def subject_menu(self, chat_id, sid):
+        s = self.subject_by_id.get(sid)
+        if not s:
+            return self.home(chat_id)
+        rows = []
+        for l in s["lessons"]:
+            res = self.store.results(chat_id, l["id"]) if l["ready"] else {}
+            mark = "🎧 " if l["ready"] else "🔜 "
+            if l["ready"] and len(res) == len(self.lessons[l["id"]]["parts"]):
+                mark = "✅ "
+            rows.append([("%s%d. %s" % (mark, l["n"], l["title"]), "L:%s" % l["id"])])
+        rows.append([("المواد", "H")])
+        ready = sum(1 for l in s["lessons"] if l["ready"])
+        self.send(
+            chat_id,
+            "%s\n\n%s\n\nعدد الدروس: %d. الجاهز الآن بالشرح الكامل والصوت والاختبار: %d (🎧). الباقي (🔜) قيد الإعداد.\n\nاختر أي درس:" % (
+                s["name"], s["short"], len(s["lessons"]), ready),
             kb(rows),
         )
 
     def lesson_intro(self, chat_id, lid):
+        sid = self.subject_of.get(lid)
+        if not sid:
+            return self.home(chat_id)
+        s = self.subject_by_id[sid]
         lesson = self.lesson_of(lid)
         if not lesson:
-            return self.home(chat_id)
+            meta = next(l for l in s["lessons"] if l["id"] == lid)
+            self.send(
+                chat_id,
+                "%s\nالدرس %d: %s\n\nشرح هذا الدرس (النص الكامل والصوت والاختبار) قيد الإعداد ولم يُضف بعد. يمكنك اختيار درس آخر من المادة." % (s["name"], meta["n"], meta["title"]),
+                kb([[("دروس المادة", "S:%s" % sid)], [("المواد", "H")]]),
+            )
+            return
         res = self.store.results(chat_id, lid)
         rows = []
         for p in lesson["parts"]:
@@ -272,16 +314,16 @@ class LessonsBot:
             if p["id"] in res:
                 mark = " ✅ (%d/%d)" % (res[p["id"]][0], res[p["id"]][1])
             rows.append([("%d. %s%s" % (p["id"], p["title"], mark), "P:%s:%d" % (lid, p["id"]))])
-        rows.append([("القائمة الرئيسية", "H")])
-        self.send(chat_id, "%s\n\n%s\n\nالمصدر: %s\n\nاختر الجزء الذي تريده، ويُفضَّل أن تبدأ بالأول:" % (
-            lesson["title"], lesson["intro"], lesson["source"]), kb(rows))
+        rows.append([("دروس المادة", "S:%s" % sid), ("المواد", "H")])
+        self.send(chat_id, "%s\n%s\n\n%s\n\nالمصدر: %s\n\nاختر الجزء الذي تريده:" % (
+            s["name"], lesson["title"], lesson["intro"], lesson["source"]), kb(rows))
 
     def show_part(self, chat_id, lid, n):
         lesson = self.lesson_of(lid)
         part = self.part_of(lesson, n) if lesson else None
         if not part:
             return self.home(chat_id)
-        self.send(chat_id, "الجزء %d من %d\n%s" % (n, len(lesson["parts"]), part["title"]))
+        self.send(chat_id, "%s\nالجزء %d من %d\n%s" % (lesson["title"], n, len(lesson["parts"]), part["title"]))
         for chunk in split_text(part["paragraphs"]):
             self.send(chat_id, chunk)
         files = self.audio_files(lid, n)
@@ -292,7 +334,7 @@ class LessonsBot:
         self.send(
             chat_id,
             "إذا انتهيت من القراءة أو الاستماع، ابدأ الاختبار البسيط (%d أسئلة)." % len(part["quiz"]),
-            kb([[("ابدأ الاختبار", "Q:%s:%d" % (lid, n))], [("القائمة", "L:%s" % lid)]]),
+            kb([[("ابدأ الاختبار", "Q:%s:%d" % (lid, n))], [("قائمة الدرس", "L:%s" % lid)]]),
         )
 
     def send_voice(self, chat_id, path):
@@ -367,21 +409,31 @@ class LessonsBot:
         else:
             msg += "\n\nأنهيت جميع أجزاء هذا الدرس. بارك الله فيك."
         rows.append([("أعد الشرح", "P:%s:%d" % (lid, n)), ("أعد الاختبار", "Q:%s:%d" % (lid, n))])
-        rows.append([("قائمة الدرس", "L:%s" % lid)])
+        rows.append([("قائمة الدرس", "L:%s" % lid), ("دروس المادة", "S:%s" % self.subject_of[lid])])
+        rows.append([("المواد", "H")])
         self.send(chat_id, msg, kb(rows))
 
     def progress(self, chat_id):
         lines = ["تقدمك:"]
-        for lid, lesson in self.lessons.items():
-            res = self.store.results(chat_id, lid)
-            lines.append("\n%s" % lesson["title"])
-            for p in lesson["parts"]:
-                if p["id"] in res:
-                    best, total, attempts = res[p["id"]]
-                    lines.append("الجزء %d: أفضل نتيجة %d من %d (محاولات: %d)" % (p["id"], best, total, attempts))
-                else:
-                    lines.append("الجزء %d: لم تختبر بعد" % p["id"])
-        self.send(chat_id, "\n".join(lines), kb([[("القائمة الرئيسية", "H")]]))
+        any_res = False
+        for sub in self.subjects:
+            for l in sub["lessons"]:
+                if not l["ready"]:
+                    continue
+                res = self.store.results(chat_id, l["id"])
+                if not res:
+                    continue
+                any_res = True
+                lines.append("\n%s، الدرس %d: %s" % (sub["name"], l["n"], l["title"]))
+                for p in self.lessons[l["id"]]["parts"]:
+                    if p["id"] in res:
+                        best, total, attempts = res[p["id"]]
+                        lines.append("الجزء %d: أفضل نتيجة %d من %d (محاولات: %d)" % (p["id"], best, total, attempts))
+                    else:
+                        lines.append("الجزء %d: لم تختبر بعد" % p["id"])
+        if not any_res:
+            lines.append("\nلم تجرِ أي اختبار بعد.")
+        self.send(chat_id, "\n".join(lines), kb([[("المواد", "H")]]))
 
     # -- dispatch
     def handle(self, update):
@@ -394,14 +446,14 @@ class LessonsBot:
         self.store.touch_user(chat_id)
         text = (msg.get("text") or "").strip()
         cmd = text.split()[0].split("@")[0].lower() if text.startswith("/") else ""
-        if cmd in ("/start", "/lessons", "/menu"):
+        if cmd in ("/start", "/lessons", "/menu", "/subjects"):
             self.home(chat_id)
         elif cmd == "/progress":
             self.progress(chat_id)
         elif cmd == "/help":
-            self.send(chat_id, "الأوامر:\n/start أو /lessons: قائمة الدروس\n/progress: تقدمك ونتائج الاختبارات\n\nاضغط على الأزرار تحت الرسائل للتنقل بين الأجزاء والاختبارات.")
+            self.send(chat_id, "الأوامر:\n/start أو /subjects: قائمة المواد\n/progress: تقدمك ونتائج الاختبارات\n\nاضغط على الأزرار تحت الرسائل للتنقل بين الأجزاء والاختبارات.")
         else:
-            self.send(chat_id, "اضغط /start لعرض الدروس.")
+            self.send(chat_id, "اضغط /start لعرض المواد.")
 
     def handle_callback(self, cq):
         data = cq.get("data", "")
@@ -419,6 +471,8 @@ class LessonsBot:
                 self.home(chat_id)
             elif k == "PR":
                 self.progress(chat_id)
+            elif k == "S":
+                self.subject_menu(chat_id, f[1])
             elif k == "L":
                 self.lesson_intro(chat_id, f[1])
             elif k == "P":
@@ -447,7 +501,7 @@ def run(token, data_dir):
     log.info("Started as @%s", me.get("username"))
     api.call("deleteWebhook", {"drop_pending_updates": False})
     store = Store(os.path.join(data_dir, "teaching-bot.sqlite3"))
-    bot = LessonsBot(api, store, load_lessons())
+    bot = LessonsBot(api, store, load_catalog())
     stop = {"v": False}
 
     def _stop(*_):

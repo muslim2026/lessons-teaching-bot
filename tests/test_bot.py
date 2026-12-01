@@ -20,7 +20,7 @@ def make(audio_dir=None):
     tmp = tempfile.mkdtemp()
     api = FakeApi()
     store = bot.Store(os.path.join(tmp, "t.db"))
-    b = bot.LessonsBot(api, store, bot.load_lessons(), audio_dir or os.path.join(tmp, "audio"))
+    b = bot.LessonsBot(api, store, bot.load_catalog(), audio_dir or os.path.join(tmp, "audio"))
     return b, api, store, tmp
 
 def msg(text, cid=1): return {"message": {"chat": {"id": cid, "type": "private"}, "text": text}}
@@ -28,7 +28,8 @@ def cb(data, cid=1, mid=5): return {"callback_query": {"id": "q", "data": data, 
 
 class ContentTests(unittest.TestCase):
     def test_content_valid(self):
-        for l in bot.load_lessons():
+        subjects, lessons = bot.load_catalog()
+        for l in lessons.values():
             self.assertTrue(l["parts"])
             for p in l["parts"]:
                 self.assertEqual(len(p["quiz"]), 3)
@@ -47,10 +48,36 @@ class ContentTests(unittest.TestCase):
         self.assertTrue(all(len(c) <= bot.MAX_TEXT for c in ch))
 
 class FlowTests(unittest.TestCase):
-    def test_start_shows_menu(self):
+    def test_start_shows_all_seven_subjects(self):
         b, api, *_ = make(); b.handle(msg("/start"))
-        self.assertIn("بوت الدروس", api.texts()[0])
-        self.assertIn("L:tafsir-1", json.dumps(api.last_markup()))
+        self.assertEqual(len(api.texts()), 1)  # no lesson is forced
+        kbd = api.last_markup()["inline_keyboard"]
+        subj = [r[0]["callback_data"] for r in kbd if r[0]["callback_data"].startswith("S:")]
+        self.assertEqual(subj, ["S:sarf", "S:logic", "S:arud", "S:moroc", "S:crit", "S:fr", "S:tafsir"])
+    def test_catalog_counts(self):
+        subjects, lessons = bot.load_catalog()
+        self.assertEqual(sum(len(s["lessons"]) for s in subjects), 65)
+        self.assertEqual(list(lessons), ["tafsir-1"])
+    def test_every_lesson_reachable_in_any_order(self):
+        b, api, *_ = make()
+        for s in reversed(b.subjects):
+            b.handle(cb("S:" + s["id"]))
+            kbd = api.last_markup()["inline_keyboard"]
+            ids = [r[0]["callback_data"] for r in kbd if r[0]["callback_data"].startswith("L:")]
+            self.assertEqual(ids, ["L:" + l["id"] for l in s["lessons"]])
+            for l in reversed(s["lessons"]):
+                n = len(api.texts()); b.handle(cb("L:" + l["id"]))
+                self.assertGreater(len(api.texts()), n)
+    def test_placeholder_lesson_honest(self):
+        b, api, *_ = make(); b.handle(cb("L:sarf-3"))
+        self.assertIn("قيد الإعداد", api.texts()[-1])
+        self.assertIn("S:sarf", json.dumps(api.last_markup()))
+    def test_jump_straight_to_part_5_and_quiz(self):
+        b, api, *_ = make(); b.handle(cb("P:tafsir-1:5")); b.handle(cb("Q:tafsir-1:5"))
+        self.assertIn("سؤال 1 من 3", api.texts()[-1])
+    def test_unknown_subject_and_lesson(self):
+        b, api, *_ = make(); b.handle(cb("S:zzz")); b.handle(cb("L:zzz-1")); b.handle(cb("P:sarf-3:1"))
+        self.assertTrue(all("بوت الدروس" in t for t in api.texts()))
     def test_group_ignored(self):
         b, api, *_ = make()
         b.handle({"message": {"chat": {"id": -5, "type": "group"}, "text": "/start"}})
@@ -81,7 +108,7 @@ class FlowTests(unittest.TestCase):
     def test_bad_callback(self):
         b, api, *_ = make(); b.handle(cb("A:zzz")); b.handle(cb("P:nope:9")); b.handle(cb("junk"))
     def test_progress(self):
-        b, api, *_ = make(); b.handle(msg("/progress")); self.assertIn("لم تختبر بعد", api.texts()[-1])
+        b, api, *_ = make(); b.handle(msg("/progress")); self.assertIn("لم تجرِ أي اختبار", api.texts()[-1])
     def test_audio_upload_then_cache(self):
         b, api, store, tmp = make()
         d = os.path.join(tmp, "audio", "tafsir-1"); os.makedirs(d)
