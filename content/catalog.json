@@ -375,67 +375,67 @@
      "id": "tafsir-2",
      "n": 2,
      "title": "شمول التفسير والاعتماد على اللغة",
-     "file": null
+     "file": "lessons/tafsir-2.json"
     },
     {
      "id": "tafsir-3",
      "n": 3,
      "title": "حكم الاستشهاد بالشعر والاحتجاج بنقل اللغويين",
-     "file": null
+     "file": "lessons/tafsir-3.json"
     },
     {
      "id": "tafsir-4",
      "n": 4,
      "title": "الشاهد الشعري: صوره وأمثلته",
-     "file": null
+     "file": "lessons/tafsir-4.json"
     },
     {
      "id": "tafsir-5",
      "n": 5,
      "title": "الوجوه والنظائر، والبصرة والكوفة",
-     "file": null
+     "file": "lessons/tafsir-5.json"
     },
     {
      "id": "tafsir-6",
      "n": 6,
      "title": "مصادر التفسير اللغوي ومنهج الطبري العام",
-     "file": null
+     "file": "lessons/tafsir-6.json"
     },
     {
      "id": "tafsir-7",
      "n": 7,
      "title": "صور التفسير اللغوي عند الطبري وظواهره الأولى",
-     "file": null
+     "file": "lessons/tafsir-7.json"
     },
     {
      "id": "tafsir-8",
      "n": 8,
      "title": "استعمال اللغة في الترجيح وقواعد الطبري",
-     "file": null
+     "file": "lessons/tafsir-8.json"
     },
     {
      "id": "tafsir-9",
      "n": 9,
      "title": "الرماني وتفسيره: مميزات الكتاب",
-     "file": null
+     "file": "lessons/tafsir-9.json"
     },
     {
      "id": "tafsir-10",
      "n": 10,
      "title": "أثر المعتقد في تفسير الرماني والإرادة الإلهية",
-     "file": null
+     "file": "lessons/tafsir-10.json"
     },
     {
      "id": "tafsir-11",
      "n": 11,
      "title": "مسائل نافع بن الأزرق (١): الشعر وغريب القرآن",
-     "file": null
+     "file": "lessons/tafsir-11.json"
     },
     {
      "id": "tafsir-12",
      "n": 12,
      "title": "مسائل نافع بن الأزرق (٢): الفروق والتصحيحات",
-     "file": null
+     "file": "lessons/tafsir-12.json"
     }
    ]
   }

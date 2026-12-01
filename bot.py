@@ -257,8 +257,10 @@ class LessonsBot:
         return None
 
     def audio_files(self, lesson_id, part_id):
-        pat = os.path.join(self.audio_dir, lesson_id, "part%d*.ogg" % part_id)
-        return sorted(glob.glob(pat))
+        base = os.path.join(self.audio_dir, lesson_id)
+        files = glob.glob(os.path.join(base, "part%d.ogg" % part_id))
+        files += sorted(glob.glob(os.path.join(base, "part%d_*.ogg" % part_id)))
+        return files
 
     # -- screens
     def home(self, chat_id):

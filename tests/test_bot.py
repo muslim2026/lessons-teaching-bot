@@ -57,7 +57,7 @@ class FlowTests(unittest.TestCase):
     def test_catalog_counts(self):
         subjects, lessons = bot.load_catalog()
         self.assertEqual(sum(len(s["lessons"]) for s in subjects), 65)
-        self.assertEqual(list(lessons), ["tafsir-1"])
+        self.assertIn("tafsir-1", lessons)
     def test_every_lesson_reachable_in_any_order(self):
         b, api, *_ = make()
         for s in reversed(b.subjects):
