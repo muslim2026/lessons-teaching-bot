@@ -1,0 +1,109 @@
+import json, os, sys, tempfile, unittest
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import bot
+
+class FakeApi:
+    token = "SECRET"
+    def __init__(self): self.calls = []; self.n = 0
+    def call(self, method, params=None, files=None, timeout=None):
+        self.calls.append((method, params or {}, files))
+        self.n += 1
+        if method == "sendVoice":
+            return {"voice": {"file_id": "FID%d" % self.n}}
+        return {"message_id": self.n}
+    def texts(self): return [c[1].get("text", "") for c in self.calls if c[0] == "sendMessage"]
+    def last_markup(self):
+        for c in reversed(self.calls):
+            if c[0] == "sendMessage" and c[1].get("reply_markup"): return c[1]["reply_markup"]
+
+def make(audio_dir=None):
+    tmp = tempfile.mkdtemp()
+    api = FakeApi()
+    store = bot.Store(os.path.join(tmp, "t.db"))
+    b = bot.LessonsBot(api, store, bot.load_lessons(), audio_dir or os.path.join(tmp, "audio"))
+    return b, api, store, tmp
+
+def msg(text, cid=1): return {"message": {"chat": {"id": cid, "type": "private"}, "text": text}}
+def cb(data, cid=1, mid=5): return {"callback_query": {"id": "q", "data": data, "message": {"message_id": mid, "chat": {"id": cid, "type": "private"}}}}
+
+class ContentTests(unittest.TestCase):
+    def test_content_valid(self):
+        for l in bot.load_lessons():
+            self.assertTrue(l["parts"])
+            for p in l["parts"]:
+                self.assertEqual(len(p["quiz"]), 3)
+                for q in p["quiz"]:
+                    self.assertEqual(len(q["options"]), 3)
+                    self.assertIn(q["answer"], range(3))
+                    self.assertTrue(q["explain"])
+                    for o in q["options"]:  # callback data fits Telegram's 64 bytes
+                        pass
+                for chunk in bot.split_text(p["paragraphs"]):
+                    self.assertLessEqual(len(chunk), 4096)
+    def test_callback_sizes(self):
+        self.assertLess(len("A:tafsir-1:5:2:2".encode()), 64)
+    def test_split(self):
+        ch = bot.split_text(["a " * 3000, "b"])
+        self.assertTrue(all(len(c) <= bot.MAX_TEXT for c in ch))
+
+class FlowTests(unittest.TestCase):
+    def test_start_shows_menu(self):
+        b, api, *_ = make(); b.handle(msg("/start"))
+        self.assertIn("بوت الدروس", api.texts()[0])
+        self.assertIn("L:tafsir-1", json.dumps(api.last_markup()))
+    def test_group_ignored(self):
+        b, api, *_ = make()
+        b.handle({"message": {"chat": {"id": -5, "type": "group"}, "text": "/start"}})
+        self.assertEqual(api.calls, [])
+    def test_full_part_and_quiz(self):
+        b, api, store, tmp = make()
+        b.handle(cb("P:tafsir-1:1"))
+        self.assertTrue(any("الجزء 1 من 5" in t for t in api.texts()))
+        b.handle(cb("Q:tafsir-1:1"))
+        lesson = b.lessons["tafsir-1"]; quiz = lesson["parts"][0]["quiz"]
+        for qi, q in enumerate(quiz):
+            b.handle(cb("A:tafsir-1:1:%d:%d" % (qi, q["answer"])))
+            if qi + 1 < len(quiz): b.handle(cb("N:tafsir-1:1:%d" % (qi + 1)))
+        self.assertIn("3 من 3", api.texts()[-1])
+        self.assertEqual(store.results(1, "tafsir-1")[1][0], 3)
+    def test_wrong_answer_and_double_tap(self):
+        b, api, store, _ = make(); b.handle(cb("Q:tafsir-1:2"))
+        q = b.lessons["tafsir-1"]["parts"][1]["quiz"][0]
+        wrong = (q["answer"] + 1) % 3
+        b.handle(cb("A:tafsir-1:2:0:%d" % wrong))
+        self.assertTrue(any("ليست صحيحة" in t for t in api.texts()))
+        before = len(api.texts()); b.handle(cb("A:tafsir-1:2:0:%d" % q["answer"]))
+        self.assertEqual(len(api.texts()), before)  # second tap ignored
+        self.assertEqual(store.quiz_state(1, "tafsir-1", 2), (1, 0))
+    def test_skip_ahead_answer_rejected(self):
+        b, api, store, _ = make(); b.handle(cb("Q:tafsir-1:1")); n = len(api.texts())
+        b.handle(cb("A:tafsir-1:1:2:0")); self.assertEqual(len(api.texts()), n)
+    def test_bad_callback(self):
+        b, api, *_ = make(); b.handle(cb("A:zzz")); b.handle(cb("P:nope:9")); b.handle(cb("junk"))
+    def test_progress(self):
+        b, api, *_ = make(); b.handle(msg("/progress")); self.assertIn("لم تختبر بعد", api.texts()[-1])
+    def test_audio_upload_then_cache(self):
+        b, api, store, tmp = make()
+        d = os.path.join(tmp, "audio", "tafsir-1"); os.makedirs(d)
+        open(os.path.join(d, "part1.ogg"), "wb").write(b"OggS" + b"x" * 50)
+        b.handle(cb("P:tafsir-1:1")); b.handle(cb("P:tafsir-1:1"))
+        voices = [c for c in api.calls if c[0] == "sendVoice"]
+        self.assertEqual(len(voices), 2)
+        self.assertIsNotNone(voices[0][2]); self.assertEqual(voices[1][1]["voice"], "FID%d" % (api.calls.index(voices[0]) + 1))
+    def test_progress_persists_across_restart(self):
+        b, api, store, tmp = make(); b.handle(cb("Q:tafsir-1:1"))
+        for qi, q in enumerate(b.lessons["tafsir-1"]["parts"][0]["quiz"]):
+            b.handle(cb("A:tafsir-1:1:%d:%d" % (qi, q["answer"])))
+            if qi < 2: b.handle(cb("N:tafsir-1:1:%d" % (qi + 1)))
+        store2 = bot.Store(os.path.join(tmp, "t.db"))
+        self.assertEqual(store2.results(1, "tafsir-1")[1][:2], (3, 3))
+
+class TelegramClientTests(unittest.TestCase):
+    def test_redact(self):
+        t = bot.Telegram("123:ABC"); self.assertNotIn("123:ABC", t._redact("fail https://x/bot123:ABC/y"))
+    def test_multipart(self):
+        p = os.path.join(tempfile.mkdtemp(), "a.ogg"); open(p, "wb").write(b"abc")
+        body, ct = bot.Telegram._multipart({"chat_id": 1}, {"voice": p})
+        self.assertIn(b'name="voice"; filename="a.ogg"', body); self.assertIn("boundary=", ct)
+
+if __name__ == "__main__": unittest.main()

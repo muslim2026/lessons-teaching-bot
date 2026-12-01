@@ -1,0 +1,488 @@
+#!/usr/bin/env python3
+"""Lessons teaching bot: a ready (non-AI) Telegram bot.
+
+It walks a learner through lessons part by part. For every part it sends a full
+written explanation, the voice explanation, then a short easy quiz. All content is
+pre-written in content/*.json and audio/ files. Nothing is generated at runtime.
+
+Only the Python standard library is used. Long polling, one process only.
+Environment: BOT_TOKEN (required), DATA_DIR (default ./data).
+"""
+import glob
+import json
+import logging
+import mimetypes
+import os
+import signal
+import sqlite3
+import sys
+import time
+import urllib.error
+import urllib.request
+import uuid
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CONTENT_DIR = os.path.join(BASE_DIR, "content")
+AUDIO_DIR = os.path.join(BASE_DIR, "audio")
+MAX_TEXT = 3800
+
+log = logging.getLogger("lessons-teaching-bot")
+
+
+# ---------------------------------------------------------------- content
+def load_lessons(content_dir=CONTENT_DIR):
+    lessons = []
+    for path in sorted(glob.glob(os.path.join(content_dir, "lesson*.json"))):
+        with open(path, encoding="utf-8") as f:
+            lessons.append(json.load(f))
+    return lessons
+
+
+def split_text(paragraphs, limit=MAX_TEXT):
+    """Group paragraphs into messages under the Telegram size limit."""
+    chunks, cur = [], ""
+    for p in paragraphs:
+        while len(p) > limit:  # a single very long paragraph
+            cut = p.rfind(" ", 0, limit)
+            cut = cut if cut > 0 else limit
+            if cur:
+                chunks.append(cur)
+                cur = ""
+            chunks.append(p[:cut])
+            p = p[cut:].lstrip()
+        add = p if not cur else cur + "\n\n" + p
+        if len(add) > limit:
+            chunks.append(cur)
+            cur = p
+        else:
+            cur = add
+    if cur:
+        chunks.append(cur)
+    return chunks
+
+
+# ---------------------------------------------------------------- storage
+class Store:
+    def __init__(self, path):
+        d = os.path.dirname(path)
+        if d:
+            os.makedirs(d, exist_ok=True)
+        self.db = sqlite3.connect(path)
+        self.db.execute("PRAGMA journal_mode=WAL")
+        self.db.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS users(
+              user_id INTEGER PRIMARY KEY, first_seen REAL, last_seen REAL);
+            CREATE TABLE IF NOT EXISTS quiz_state(
+              user_id INTEGER, lesson TEXT, part INTEGER,
+              attempt INTEGER, next_q INTEGER, score INTEGER,
+              PRIMARY KEY(user_id, lesson, part));
+            CREATE TABLE IF NOT EXISTS results(
+              user_id INTEGER, lesson TEXT, part INTEGER,
+              best INTEGER, total INTEGER, attempts INTEGER,
+              PRIMARY KEY(user_id, lesson, part));
+            CREATE TABLE IF NOT EXISTS audio_cache(
+              key TEXT PRIMARY KEY, file_id TEXT);
+            """
+        )
+        self.db.commit()
+
+    def touch_user(self, uid):
+        now = time.time()
+        self.db.execute(
+            "INSERT INTO users(user_id, first_seen, last_seen) VALUES(?,?,?) "
+            "ON CONFLICT(user_id) DO UPDATE SET last_seen=excluded.last_seen",
+            (uid, now, now),
+        )
+        self.db.commit()
+
+    def start_quiz(self, uid, lesson, part):
+        row = self.db.execute(
+            "SELECT attempt FROM quiz_state WHERE user_id=? AND lesson=? AND part=?",
+            (uid, lesson, part),
+        ).fetchone()
+        attempt = (row[0] + 1) if row else 1
+        self.db.execute(
+            "INSERT OR REPLACE INTO quiz_state VALUES(?,?,?,?,?,?)",
+            (uid, lesson, part, attempt, 0, 0),
+        )
+        self.db.commit()
+
+    def quiz_state(self, uid, lesson, part):
+        row = self.db.execute(
+            "SELECT next_q, score FROM quiz_state WHERE user_id=? AND lesson=? AND part=?",
+            (uid, lesson, part),
+        ).fetchone()
+        return row
+
+    def record_answer(self, uid, lesson, part, correct):
+        self.db.execute(
+            "UPDATE quiz_state SET next_q=next_q+1, score=score+? "
+            "WHERE user_id=? AND lesson=? AND part=?",
+            (1 if correct else 0, uid, lesson, part),
+        )
+        self.db.commit()
+
+    def finish_quiz(self, uid, lesson, part, score, total):
+        row = self.db.execute(
+            "SELECT best, attempts FROM results WHERE user_id=? AND lesson=? AND part=?",
+            (uid, lesson, part),
+        ).fetchone()
+        if row:
+            best = max(row[0], score)
+            self.db.execute(
+                "UPDATE results SET best=?, total=?, attempts=? "
+                "WHERE user_id=? AND lesson=? AND part=?",
+                (best, total, row[1] + 1, uid, lesson, part),
+            )
+        else:
+            self.db.execute(
+                "INSERT INTO results VALUES(?,?,?,?,?,?)",
+                (uid, lesson, part, score, total, 1),
+            )
+        self.db.commit()
+
+    def results(self, uid, lesson):
+        rows = self.db.execute(
+            "SELECT part, best, total, attempts FROM results "
+            "WHERE user_id=? AND lesson=? ORDER BY part",
+            (uid, lesson),
+        ).fetchall()
+        return {r[0]: r[1:] for r in rows}
+
+    def get_file_id(self, key):
+        r = self.db.execute("SELECT file_id FROM audio_cache WHERE key=?", (key,)).fetchone()
+        return r[0] if r else None
+
+    def set_file_id(self, key, file_id):
+        self.db.execute("INSERT OR REPLACE INTO audio_cache VALUES(?,?)", (key, file_id))
+        self.db.commit()
+
+
+# ---------------------------------------------------------------- telegram
+class TelegramError(Exception):
+    pass
+
+
+class Telegram:
+    def __init__(self, token, timeout=60):
+        self.token = token
+        self.base = "https://api.telegram.org/bot%s/" % token
+        self.timeout = timeout
+
+    def _redact(self, text):
+        return str(text).replace(self.token, "<token>")
+
+    def call(self, method, params=None, files=None, timeout=None):
+        params = params or {}
+        if files:
+            body, ctype = self._multipart(params, files)
+        else:
+            body = json.dumps(params).encode("utf-8")
+            ctype = "application/json"
+        req = urllib.request.Request(self.base + method, data=body, headers={"Content-Type": ctype})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout or self.timeout) as r:
+                data = json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            try:
+                data = json.loads(e.read().decode("utf-8"))
+            except Exception:
+                raise TelegramError("%s: HTTP %s" % (method, e.code))
+        except Exception as e:
+            raise TelegramError("%s: %s" % (method, self._redact(e)))
+        if not data.get("ok"):
+            raise TelegramError("%s: %s" % (method, data.get("description", "error")))
+        return data["result"]
+
+    @staticmethod
+    def _multipart(params, files):
+        boundary = uuid.uuid4().hex
+        parts = []
+        for k, v in params.items():
+            if not isinstance(v, str):
+                v = json.dumps(v)
+            parts.append(
+                ("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n" % (boundary, k, v)).encode("utf-8")
+            )
+        for k, path in files.items():
+            name = os.path.basename(path)
+            ctype = mimetypes.guess_type(name)[0] or "application/octet-stream"
+            with open(path, "rb") as f:
+                data = f.read()
+            parts.append(
+                ("--%s\r\nContent-Disposition: form-data; name=\"%s\"; filename=\"%s\"\r\nContent-Type: %s\r\n\r\n"
+                 % (boundary, k, name, ctype)).encode("utf-8") + data + b"\r\n"
+            )
+        parts.append(("--%s--\r\n" % boundary).encode("utf-8"))
+        return b"".join(parts), "multipart/form-data; boundary=%s" % boundary
+
+
+# ---------------------------------------------------------------- bot logic
+def kb(rows):
+    return {"inline_keyboard": [[{"text": t, "callback_data": d} for (t, d) in row] for row in rows]}
+
+
+class LessonsBot:
+    def __init__(self, api, store, lessons, audio_dir=AUDIO_DIR):
+        self.api = api
+        self.store = store
+        self.lessons = {l["id"]: l for l in lessons}
+        self.order = [l["id"] for l in lessons]
+        self.audio_dir = audio_dir
+
+    # -- helpers
+    def send(self, chat_id, text, markup=None):
+        p = {"chat_id": chat_id, "text": text}
+        if markup:
+            p["reply_markup"] = markup
+        return self.api.call("sendMessage", p)
+
+    def lesson_of(self, lid):
+        return self.lessons.get(lid)
+
+    def part_of(self, lesson, n):
+        for p in lesson["parts"]:
+            if p["id"] == n:
+                return p
+        return None
+
+    def audio_files(self, lesson_id, part_id):
+        pat = os.path.join(self.audio_dir, lesson_id, "part%d*.ogg" % part_id)
+        return sorted(glob.glob(pat))
+
+    # -- screens
+    def home(self, chat_id):
+        rows = [[(l["title"], "L:%s" % lid)] for lid, l in self.lessons.items()]
+        rows.append([("تقدمي", "PR")])
+        self.send(
+            chat_id,
+            "أهلًا بك في بوت الدروس.\n\nهنا تتعلم درسًا بعد درس: شرح مكتوب كامل، وشرح صوتي، ثم اختبار بسيط بعد كل جزء للتأكد من الفهم.\n\nاختر الدرس:",
+            kb(rows),
+        )
+
+    def lesson_intro(self, chat_id, lid):
+        lesson = self.lesson_of(lid)
+        if not lesson:
+            return self.home(chat_id)
+        res = self.store.results(chat_id, lid)
+        rows = []
+        for p in lesson["parts"]:
+            mark = ""
+            if p["id"] in res:
+                mark = " ✅ (%d/%d)" % (res[p["id"]][0], res[p["id"]][1])
+            rows.append([("%d. %s%s" % (p["id"], p["title"], mark), "P:%s:%d" % (lid, p["id"]))])
+        rows.append([("القائمة الرئيسية", "H")])
+        self.send(chat_id, "%s\n\n%s\n\nالمصدر: %s\n\nاختر الجزء الذي تريده، ويُفضَّل أن تبدأ بالأول:" % (
+            lesson["title"], lesson["intro"], lesson["source"]), kb(rows))
+
+    def show_part(self, chat_id, lid, n):
+        lesson = self.lesson_of(lid)
+        part = self.part_of(lesson, n) if lesson else None
+        if not part:
+            return self.home(chat_id)
+        self.send(chat_id, "الجزء %d من %d\n%s" % (n, len(lesson["parts"]), part["title"]))
+        for chunk in split_text(part["paragraphs"]):
+            self.send(chat_id, chunk)
+        files = self.audio_files(lid, n)
+        if files:
+            self.send(chat_id, "الشرح الصوتي لهذا الجزء:")
+            for path in files:
+                self.send_voice(chat_id, path)
+        self.send(
+            chat_id,
+            "إذا انتهيت من القراءة أو الاستماع، ابدأ الاختبار البسيط (%d أسئلة)." % len(part["quiz"]),
+            kb([[("ابدأ الاختبار", "Q:%s:%d" % (lid, n))], [("القائمة", "L:%s" % lid)]]),
+        )
+
+    def send_voice(self, chat_id, path):
+        key = "%s:%d" % (os.path.relpath(path, self.audio_dir), os.path.getsize(path))
+        fid = self.store.get_file_id(key)
+        try:
+            if fid:
+                self.api.call("sendVoice", {"chat_id": chat_id, "voice": fid})
+                return
+        except TelegramError:
+            pass
+        res = self.api.call("sendVoice", {"chat_id": chat_id}, files={"voice": path}, timeout=180)
+        try:
+            self.store.set_file_id(key, res["voice"]["file_id"])
+        except Exception:
+            pass
+
+    def ask(self, chat_id, lid, n, qi):
+        lesson = self.lesson_of(lid)
+        part = self.part_of(lesson, n)
+        q = part["quiz"][qi]
+        rows = [[(opt, "A:%s:%d:%d:%d" % (lid, n, qi, oi))] for oi, opt in enumerate(q["options"])]
+        self.send(chat_id, "سؤال %d من %d\n\n%s" % (qi + 1, len(part["quiz"]), q["q"]), kb(rows))
+
+    def start_quiz(self, chat_id, lid, n):
+        self.store.start_quiz(chat_id, lid, n)
+        self.ask(chat_id, lid, n, 0)
+
+    def answer(self, chat_id, message_id, lid, n, qi, oi):
+        lesson = self.lesson_of(lid)
+        part = self.part_of(lesson, n) if lesson else None
+        st = self.store.quiz_state(chat_id, lid, n)
+        if not part or st is None or st[0] != qi or qi >= len(part["quiz"]):
+            return "هذا السؤال أُجيب عليه من قبل"
+        q = part["quiz"][qi]
+        correct = oi == q["answer"]
+        self.store.record_answer(chat_id, lid, n, correct)
+        try:
+            self.api.call("editMessageReplyMarkup",
+                          {"chat_id": chat_id, "message_id": message_id, "reply_markup": {"inline_keyboard": []}})
+        except TelegramError:
+            pass
+        if correct:
+            head = "✅ إجابة صحيحة."
+        else:
+            head = "❌ ليست صحيحة. الإجابة الصحيحة: %s" % q["options"][q["answer"]]
+        total = len(part["quiz"])
+        if qi + 1 < total:
+            nxt = kb([[("السؤال التالي", "N:%s:%d:%d" % (lid, n, qi + 1))]])
+            self.send(chat_id, "%s\n\n%s" % (head, q["explain"]), nxt)
+        else:
+            self.send(chat_id, "%s\n\n%s" % (head, q["explain"]))
+            self.finish(chat_id, lid, n)
+        return None
+
+    def finish(self, chat_id, lid, n):
+        lesson = self.lesson_of(lid)
+        part = self.part_of(lesson, n)
+        score = self.store.quiz_state(chat_id, lid, n)[1]
+        total = len(part["quiz"])
+        self.store.finish_quiz(chat_id, lid, n, score, total)
+        if score == total:
+            msg = "ما شاء الله، نتيجتك %d من %d. فهمت هذا الجزء." % (score, total)
+        elif score >= 2:
+            msg = "نتيجتك %d من %d. جيد، لكن راجع الأسئلة التي أخطأت فيها قبل أن تكمل." % (score, total)
+        else:
+            msg = "نتيجتك %d من %d. الأفضل أن تعيد قراءة الجزء أو الاستماع إليه ثم تعيد الاختبار." % (score, total)
+        rows = []
+        nxt = self.part_of(lesson, n + 1)
+        if nxt:
+            rows.append([("الجزء التالي", "P:%s:%d" % (lid, n + 1))])
+        else:
+            msg += "\n\nأنهيت جميع أجزاء هذا الدرس. بارك الله فيك."
+        rows.append([("أعد الشرح", "P:%s:%d" % (lid, n)), ("أعد الاختبار", "Q:%s:%d" % (lid, n))])
+        rows.append([("قائمة الدرس", "L:%s" % lid)])
+        self.send(chat_id, msg, kb(rows))
+
+    def progress(self, chat_id):
+        lines = ["تقدمك:"]
+        for lid, lesson in self.lessons.items():
+            res = self.store.results(chat_id, lid)
+            lines.append("\n%s" % lesson["title"])
+            for p in lesson["parts"]:
+                if p["id"] in res:
+                    best, total, attempts = res[p["id"]]
+                    lines.append("الجزء %d: أفضل نتيجة %d من %d (محاولات: %d)" % (p["id"], best, total, attempts))
+                else:
+                    lines.append("الجزء %d: لم تختبر بعد" % p["id"])
+        self.send(chat_id, "\n".join(lines), kb([[("القائمة الرئيسية", "H")]]))
+
+    # -- dispatch
+    def handle(self, update):
+        if "callback_query" in update:
+            return self.handle_callback(update["callback_query"])
+        msg = update.get("message")
+        if not msg or msg.get("chat", {}).get("type") != "private":
+            return  # private chats only
+        chat_id = msg["chat"]["id"]
+        self.store.touch_user(chat_id)
+        text = (msg.get("text") or "").strip()
+        cmd = text.split()[0].split("@")[0].lower() if text.startswith("/") else ""
+        if cmd in ("/start", "/lessons", "/menu"):
+            self.home(chat_id)
+        elif cmd == "/progress":
+            self.progress(chat_id)
+        elif cmd == "/help":
+            self.send(chat_id, "الأوامر:\n/start أو /lessons: قائمة الدروس\n/progress: تقدمك ونتائج الاختبارات\n\nاضغط على الأزرار تحت الرسائل للتنقل بين الأجزاء والاختبارات.")
+        else:
+            self.send(chat_id, "اضغط /start لعرض الدروس.")
+
+    def handle_callback(self, cq):
+        data = cq.get("data", "")
+        msg = cq.get("message") or {}
+        chat = msg.get("chat") or {}
+        if chat.get("type") != "private":
+            return
+        chat_id = chat["id"]
+        self.store.touch_user(chat_id)
+        notice = None
+        try:
+            f = data.split(":")
+            k = f[0]
+            if k == "H":
+                self.home(chat_id)
+            elif k == "PR":
+                self.progress(chat_id)
+            elif k == "L":
+                self.lesson_intro(chat_id, f[1])
+            elif k == "P":
+                self.show_part(chat_id, f[1], int(f[2]))
+            elif k == "Q":
+                self.start_quiz(chat_id, f[1], int(f[2]))
+            elif k == "N":
+                self.ask(chat_id, f[1], int(f[2]), int(f[3]))
+            elif k == "A":
+                notice = self.answer(chat_id, msg.get("message_id"), f[1], int(f[2]), int(f[3]), int(f[4]))
+        except (IndexError, ValueError, KeyError):
+            notice = "خيار غير صالح"
+        try:
+            p = {"callback_query_id": cq["id"]}
+            if notice:
+                p["text"] = notice
+            self.api.call("answerCallbackQuery", p)
+        except TelegramError:
+            pass
+
+
+# ---------------------------------------------------------------- runner
+def run(token, data_dir):
+    api = Telegram(token)
+    me = api.call("getMe")
+    log.info("Started as @%s", me.get("username"))
+    api.call("deleteWebhook", {"drop_pending_updates": False})
+    store = Store(os.path.join(data_dir, "teaching-bot.sqlite3"))
+    bot = LessonsBot(api, store, load_lessons())
+    stop = {"v": False}
+
+    def _stop(*_):
+        stop["v"] = True
+
+    signal.signal(signal.SIGTERM, _stop)
+    signal.signal(signal.SIGINT, _stop)
+    offset, backoff = None, 1
+    while not stop["v"]:
+        try:
+            params = {"timeout": 50, "allowed_updates": ["message", "callback_query"]}
+            if offset is not None:
+                params["offset"] = offset
+            updates = api.call("getUpdates", params, timeout=70)
+            backoff = 1
+        except TelegramError as e:
+            log.warning("polling error: %s", e)
+            time.sleep(backoff)
+            backoff = min(backoff * 2, 60)
+            continue
+        for u in updates:
+            offset = u["update_id"] + 1
+            try:
+                bot.handle(u)
+            except Exception as e:  # keep serving other users
+                log.error("handler error: %s", api._redact(e))
+
+
+def main():
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    token = os.environ.get("BOT_TOKEN", "").strip()
+    if not token:
+        sys.exit("BOT_TOKEN is not set")
+    run(token, os.environ.get("DATA_DIR", os.path.join(BASE_DIR, "data")))
+
+
+if __name__ == "__main__":
+    main()
