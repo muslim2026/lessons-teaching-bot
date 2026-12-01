@@ -1,0 +1,218 @@
+{
+  "id": "fr-2",
+  "subject": "fr",
+  "title": "نهايات الأسماء الدالة على الجنس والتحويل من المذكر إلى المؤنث",
+  "source": "اللغة الفرنسية — Complément de cours (Pr. Siham EL MIR)، المحاضرات كاملة، الصفحات 3 إلى 5",
+  "intro": "ندرس نهايات الأسماء المذكرة ومؤنثاتها واستثناءاتها، ومجموعات الأسماء المذكرة والمؤنثة، ثم قواعد تحويل الاسم من المذكر إلى المؤنث في سبع حالات، والأسماء المختلفة الشكل، والمفرد والجمع.",
+  "parts": [
+    {
+      "id": 1,
+      "title": "نهايات تدل غالبًا على الجنس ونهايات الأسماء المذكرة",
+      "paragraphs": [
+        "نواصل درس جنس الأسماء، وفي هذه الصفحة نهايات تساعدنا على معرفة الجنس. نهايات تدل غالبًا على التأنيث: النهاية tion مثل La station المحطة، والنهاية sion مثل La décision القرار، والنهاية té مثل La beauté الجمال. ونهايات تدل غالبًا على التذكير: النهاية age مثل Le voyage الرحلة، والنهاية isme مثل Le tourisme السياحة، والنهاية ment مثل Le mouvement الحركة. انتبه: هذه النهايات تعطي مؤشرًا غالبًا لكنها ليست قواعد مطلقة، فهناك استثناءات يجب حفظها.",
+        "ثم جدول النهايات الشائعة للأسماء المذكرة، الجزء الأول: e أو é مثل Le passé الماضي وLe lycée الثانوية وLe marché السوق؛ eur مثل Le joueur اللاعب وLe professeur الأستاذ؛ ien مثل Le pharmacien الصيدلي وLe chrétien المسيحي؛ ier أو ïer مثل Le fermier الفلاح وLe cuisinier الطباخ؛ on مثل Le citron الليمون وLe pardon العفو؛ teur مثل Le chanteur المغني وLe moteur المحرك؛ age مثل Le paysage المنظر الطبيعي وLe fromage الجبن وLe message الرسالة؛ al مثل Le signal الإشارة وLe festival المهرجان.",
+        "والجزء الثاني: eau مثل Le manteau المعطف وLe rideau الستارة؛ ent مثل Le monument النصب أو المعلمة وLe talent الموهبة؛ et مثل Le bonnet القبعة وLe livret الكتيب؛ asme أو isme مثل Le sarcasme السخرية وLe réalisme الواقعية وLe communisme الشيوعية؛ in مثل Le jardin البستان وLe moulin الطاحونة؛ oir مثل Le miroir المرآة وLe trottoir الرصيف؛ ail مثل Le portail البوابة وLe bétail الماشية."
+      ],
+      "quiz": [
+        {
+          "q": "أي نهاية تدل غالبًا على التأنيث؟",
+          "options": [
+            "tion مثل La station",
+            "age مثل Le voyage",
+            "ment مثل Le mouvement"
+          ],
+          "answer": 0,
+          "explain": "النهايات tion وsion وté غالبًا مؤنثة، أما age وisme وment فغالبًا مذكرة."
+        },
+        {
+          "q": "ما الاستدراك المهم على هذه النهايات؟",
+          "options": [
+            "أنها مؤشر غالب وليست قواعد مطلقة فهناك استثناءات يجب حفظها",
+            "أنها قواعد مطلقة لا استثناء لها",
+            "أنها لا تفيد في معرفة الجنس"
+          ],
+          "answer": 0,
+          "explain": "الاعتماد على النهاية وحدها لا يكفي."
+        },
+        {
+          "q": "أي كلمة مذكرة مما يلي؟",
+          "options": [
+            "Le jardin البستان",
+            "La station المحطة",
+            "La beauté الجمال"
+          ],
+          "answer": 0,
+          "explain": "النهاية in من النهايات الشائعة للمذكر، وتأتي معها Le moulin الطاحونة."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "استثناءات الأسماء المذكرة ومجموعات أخرى مذكرة",
+      "paragraphs": [
+        "الجدول السابق يعرض نهايات يغلب عليها التذكير، لكن الملف يذكر أسماء مؤنثة تخالف هذه القواعد، فاحفظها. استثناءات النهاية on: La boisson الشراب، La façon الطريقة، La liaison الربط أو الاتصال، La maison المنزل، La raison السبب، La rançon الفدية، La saison الفصل من فصول السنة، La chanson الأغنية.",
+        "استثناءات النهاية eau: L'eau الماء، La peau الجلد. استثناءات النهاية age: La cage القفص، L'image الصورة، La nage السباحة، La page الصفحة، La plage الشاطئ، La rage الغضب الشديد. واستثناء النهاية ent: La jument الفرس، أي أنثى الحصان.",
+        "ويذكر الملف أيضًا مجموعات من الأسماء التي تأتي مذكرة، ويضع أمامها عبارة Inchangé أي دون تغيير: النقاط الجغرافية الأصلية Le nord الشمال، Le sud الجنوب، L'est الشرق، L'ouest الغرب؛ أيام الأسبوع Le lundi الاثنين، Le jeudi الخميس، Le dimanche الأحد؛ الأشهر Février فبراير، Avril أبريل، Octobre أكتوبر؛ الفصول Le printemps الربيع، L'automne الخريف، L'hiver الشتاء؛ أسماء الأشجار Le sapin شجرة التنوب، Le peuplier الحور، Le chêne البلوط؛ اللغات Le français الفرنسية، L'allemand الألمانية، L'anglais الإنجليزية.",
+        "والفكرة التي ينبغي استيعابها: هناك نهايات تساعد على معرفة جنس الاسم، لكن لا يكفي الاعتماد عليها وحدها لأن بعض الأسماء تخالف القاعدة، ولذلك ينبغي الانتباه إلى الاستثناءات وحفظها."
+      ],
+      "quiz": [
+        {
+          "q": "أي اسم مؤنث رغم نهايته on؟",
+          "options": [
+            "La maison المنزل",
+            "Le citron الليمون",
+            "Le pardon العفو"
+          ],
+          "answer": 0,
+          "explain": "من استثناءات on المؤنثة: boisson وfaçon وliaison وmaison وraison وrançon وsaison وchanson."
+        },
+        {
+          "q": "ما استثناءات النهاية age المؤنثة في الملف؟",
+          "options": [
+            "La cage وL'image وLa nage وLa page وLa plage وLa rage",
+            "Le voyage وLe paysage",
+            "Le fromage وLe message"
+          ],
+          "answer": 0,
+          "explain": "هذه الستة مؤنثة مع أن النهاية age غالبًا مذكرة."
+        },
+        {
+          "q": "أي مجموعة تأتي مذكرة؟",
+          "options": [
+            "أيام الأسبوع والأشهر والفصول واللغات وأسماء الأشجار والنقاط الجغرافية",
+            "أسماء القارات",
+            "أسماء التخصصات العلمية"
+          ],
+          "answer": 0,
+          "explain": "أما القارات والتخصصات العلمية فمؤنثة كما سنرى."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "نهايات الأسماء المؤنثة",
+      "paragraphs": [
+        "ننتقل إلى الصفحة الرابعة: نهايات الأسماء المؤنثة Les noms féminins، وهذا جدولها كاملًا بأمثلتها. الجزء الأول: esse مثل La princesse الأميرة وLa duchesse الدوقة؛ euse مثل La chanteuse المغنية وLa coiffeuse مصففة الشعر؛ والنهاية المكتوبة ienne في الملف، وأمثلتها La jardinière البستانية وLa professeure الأستاذة؛ ثم ière أو ère مثل La boulangère الخبّازة وLa caissière أمينة الصندوق؛ onne مثل La baronne البارونة وLa marronne؛ trice مثل La directrice المديرة وLa rédactrice المحررة أو الكاتبة؛ ade مثل La salade السلطة وLa promenade النزهة؛ ance أو ence مثل La distance المسافة وLa patience الصبر؛ ée مثل La journée اليوم وLa fumée الدخان.",
+        "الجزء الثاني: elle مثل La ficelle الخيط وLa demoiselle الشابة أو الآنسة؛ ette مثل La chaussette الجورب وLa baguette الرغيف الفرنسي الطويل؛ ie مثل La biologie علم الأحياء وLa boulangerie المخبزة؛ ine مثل La cabine المقصورة وLa cuisine المطبخ؛ ise مثل La surprise المفاجأة وLa franchise الصراحة؛ aille مثل La trouvaille الاكتشاف وLa bataille المعركة؛ t(i)é مثل La pitié الشفقة وLa fidélité الوفاء؛ ure مثل La confiture المربى وLa peinture الرسم أو الطلاء.",
+        "ملاحظة علمية حول الجدول: وضع الملف المثالين La jardinière وLa professeure في صف النهاية ienne، مع أن شكلهما المكتوب لا ينتهي بهذه النهاية؛ يبدو أن هناك عدم تطابق في الجدول، ولذلك احتفظنا بالأمثلة كما وردت دون تعديل."
+      ],
+      "quiz": [
+        {
+          "q": "أي نهاية مؤنثة وفق الجدول؟",
+          "options": [
+            "trice مثل La directrice",
+            "eur مثل Le joueur",
+            "eau مثل Le manteau"
+          ],
+          "answer": 0,
+          "explain": "trice للمؤنث، وeur وeau من نهايات المذكر."
+        },
+        {
+          "q": "أي كلمة مما يلي مؤنثة بنهايتها ure؟",
+          "options": [
+            "La confiture المربى",
+            "Le murmure الهمس",
+            "Le stade الملعب"
+          ],
+          "answer": 0,
+          "explain": "ure غالبًا مؤنثة، وLe murmure من الاستثناءات المذكرة."
+        },
+        {
+          "q": "ما الملاحظة العلمية على صف ienne في الجدول؟",
+          "options": [
+            "المثالان La jardinière وLa professeure لا ينتهيان بها، وبقيا كما وردا دون تعديل",
+            "كل الأمثلة تنتهي بها",
+            "حُذف الصف من الملف"
+          ],
+          "answer": 0,
+          "explain": "عدم التطابق ملحوظ في الملف نفسه."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "استثناءات الأسماء المؤنثة وتنبيه age والحالة الأولى للتحويل",
+      "paragraphs": [
+        "الآن أسماء مذكرة في نهايات يغلب عليها التأنيث، وهي كل ما في جدول الاستثناءات: ade مثل Le stade الملعب؛ ance أو ence مثل Le silence الصمت؛ ée مثل Le musée المتحف وLe lycée الثانوية وLe trophée الكأس أو الجائزة وL'apogée الذروة وLe mausolée الضريح؛ ie مثل L'incendie الحريق؛ té مثل Le comité اللجنة وLe côté الجانب وL'été الصيف وLe pâté نوع من المعجون الغذائي؛ ure مثل Le murmure الهمس أو الهمهمة.",
+        "ويضيف الملف مجموعتين من الأسماء المؤنثة: أسماء القارات مثل L'Europe أوروبا وL'Afrique إفريقيا؛ وأسماء التخصصات العلمية مثل La médecine الطب وLa philosophie الفلسفة وLa chimie الكيمياء.",
+        "وتنبيه خاص بشأن age: يؤكد الملف مرة أخرى أن الأسماء المنتهية بـ age تكون مذكرة في الغالب مثل Le garage المرآب، لكن توجد استثناءات مؤنثة مهمة: La nage السباحة، La rage الغضب، La page الصفحة، La plage الشاطئ، L'image الصورة؛ فلا تحفظ أن كل كلمة تنتهي بـ age مذكرة، بل احفظ القاعدة والاستثناءات معًا.",
+        "ثم تحويل الاسم من المذكر إلى المؤنث، وعنوان القاعدة Transformation du nom masculin. الحالة الأولى: إذا انتهى الاسم المذكر بحرف e يبقى شكل الاسم كما هو، مثل Un pianiste ثم Une pianiste أي عازف البيانو ثم عازفة البيانو؛ لاحظ أن Pianiste لم يتغير وإنما تغيرت الأداة فقط: Un للمذكر وUne للمؤنث. فعندما ينتهي الاسم المذكر بحرف e قد يبقى دون تغيير ويكون التمييز من خلال الأداة المصاحبة له."
+      ],
+      "quiz": [
+        {
+          "q": "أي اسم مذكر رغم نهاية يغلب عليها التأنيث؟",
+          "options": [
+            "Le musée المتحف",
+            "La fumée الدخان",
+            "La confiture المربى"
+          ],
+          "answer": 0,
+          "explain": "من المذكرات: stade وsilence وmusée وlycée وtrophée وapogée وmausolée وincendie وcomité وcôté وété وpâté وmurmure."
+        },
+        {
+          "q": "أي مجموعتين مؤنثتين في الملف؟",
+          "options": [
+            "أسماء القارات وأسماء التخصصات العلمية",
+            "أيام الأسبوع والأشهر",
+            "الفصول واللغات"
+          ],
+          "answer": 0,
+          "explain": "مثل L'Europe وL'Afrique، وLa médecine وLa philosophie وLa chimie."
+        },
+        {
+          "q": "كيف نحوّل Un pianiste إلى المؤنث؟",
+          "options": [
+            "يبقى الاسم نفسه Une pianiste وتتغير الأداة فقط",
+            "Une pianisse",
+            "Une pianistre"
+          ],
+          "answer": 0,
+          "explain": "إذا انتهى المذكر بـ e قد يبقى الاسم دون تغيير."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "حالات التحويل السبع وأسماء مختلفة الشكل والمفرد والجمع",
+      "paragraphs": [
+        "تستكمل الصفحة الخامسة الحالات. الحالة الأولى: المنتهي بـ e يبقى غالبًا دون تغيير، لكن الملف يذكر ثلاثة استثناءات: Un prince ثم Une princesse أمير فأميرة؛ Un hôte ثم Une hôtesse مضيف فمضيفة؛ Un maître ثم Une maîtresse معلّم أو سيد فمعلّمة أو سيدة.",
+        "الحالة الثانية: الاسم المنتهي بحرف ساكن نضيف إليه e، مثل Un étudiant ثم Une étudiante طالب فطالبة، وتتغير معه الأداة. الحالة الثالثة: الاسم المنتهي بحرف متحرك غير e نضيف إليه e أيضًا، مثل Un ami ثم Une amie صديق فصديقة، وUn invité ثم Une invitée مدعو فمدعوّة.",
+        "الحالة الرابعة: المنتهي بـ ier نحوّله إلى ière، مثل Un boulanger ثم Une boulangère خبّاز فخبّازة، وUn infirmier ثم Une infirmière ممرض فممرضة. الحالة الخامسة: المنتهي بـ ien أو ion نحوّله إلى ienne أو ionne، مثل Un informaticien ثم Une informaticienne، وUn Breton ثم Une Bretonne. الحالة السادسة: المنتهي بـ eur نحوّله عادة إلى euse، مثل Un danseur ثم Une danseuse راقص فراقصة؛ ويذكر الملف تحت عنوان الاستثناءات Un chanteur ثم Une chanteuse، وUn acheteur ثم Une acheteuse، رغم أن شكل التحويل فيها يوافق النهاية نفسها. الحالة السابعة: المنتهي بـ teur نحوّله إلى trice، مثل Un directeur ثم Une directrice مدير فمديرة.",
+        "ثم أسماء يختلف شكلها تمامًا بين المذكر والمؤنث ويجب حفظها: Un homme رجل وUne femme امرأة؛ Un garçon ولد وUne fille بنت؛ Un frère أخ وUne sœur أخت؛ Un oncle عم أو خال وUne tante عمة أو خالة؛ Un neveu ابن أخ أو أخت وUne nièce ابنة أخ أو أخت؛ Un père أب وUne mère أم.",
+        "وأخيرًا المفرد Singulier والجمع Pluriel. القاعدة العامة للجمع إضافة s غالبًا، مثل Une maison ثم Des maisons. لكن بعض الأسماء يتغير شكلها: Un cheveu ثم Des cheveux، وUn journal ثم Des journaux، وUn animal ثم Des animaux. فالجمع لا يتكون دائمًا بإضافة s. ومن الأمثلة: J'ai vu des étoiles dans le ciel أي رأيت نجومًا في السماء؛ Il achète des légumes au marché أي هو يشتري الخضراوات من السوق؛ Elle écrit des mots sur un papier أي هي تكتب كلمات على ورقة."
+      ],
+      "quiz": [
+        {
+          "q": "ما مؤنث Un boulanger؟",
+          "options": [
+            "Une boulangère (ier إلى ière)",
+            "Une boulangeuse",
+            "Une boulangerie فقط"
+          ],
+          "answer": 0,
+          "explain": "الحالة الرابعة: ier إلى ière، ومثلها Un infirmier ثم Une infirmière."
+        },
+        {
+          "q": "كيف نحوّل Un directeur إلى المؤنث؟",
+          "options": [
+            "Une directrice (teur إلى trice)",
+            "Une directeuse",
+            "Une directeure"
+          ],
+          "answer": 0,
+          "explain": "الحالة السابعة: teur إلى trice، أما eur فعادة إلى euse مثل danseuse."
+        },
+        {
+          "q": "ما جمع Un journal؟",
+          "options": [
+            "Des journaux",
+            "Des journals",
+            "Des journales"
+          ],
+          "answer": 0,
+          "explain": "بعض الأسماء لا تكتفي بإضافة s: cheveux وjournaux وanimaux."
+        }
+      ]
+    }
+  ]
+}

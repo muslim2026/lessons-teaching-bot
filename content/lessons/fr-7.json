@@ -1,0 +1,215 @@
+{
+  "id": "fr-7",
+  "subject": "fr",
+  "title": "الضمائر الإشارية والضمائر الملكية",
+  "source": "اللغة الفرنسية — Complément de cours (Pr. Siham EL MIR)، المحاضرات كاملة، الصفحات 17 إلى 19",
+  "intro": "ندرس الضمائر الإشارية Celui وCelle وCeux وCelles واستعمالاتها الثلاثة وتمرينها التسعة، ثم الضمائر الملكية Le mien وما يشابهه: مفهومها وجدولها الكامل والفرق بينها وبين الصفات الملكية وتمرينها الثماني.",
+  "parts": [
+    {
+      "id": 1,
+      "title": "الضمائر الإشارية Les pronoms démonstratifs: أشكالها والاستعمال الأول",
+      "paragraphs": [
+        "أهلًا بك في الدرس السابع: الضمائر الإشارية والضمائر الملكية. الضمائر الإشارية هي ضمائر تستعمل لاستبدال اسم أو مجموعة اسمية من أجل الإشارة إلى شخص أو شيء دون تكرار الاسم. وتتغير بحسب جنس الاسم الذي تستبدله مذكر أو مؤنث، وعدده مفرد أو جمع. والفرق عن الصفات الإشارية: هذه الضمائر تحل محل الاسم، فلا يأتي الاسم نفسه بعدها مباشرة كما يحدث مع الصفات الإشارية.",
+        "وأشكالها: للمذكر المفرد Celui بمعنى هذا، وللمؤنث المفرد Celle بمعنى هذه، وللمذكر الجمع Ceux بمعنى هؤلاء، وللمؤنث الجمع Celles بمعنى هؤلاء.",
+        "الاستعمال الأول: عندما يأتي بعدها مكمّل مسبوق بحرف جر. يمكن أن تأتي الضمائر الإشارية مع تراكيب تبدأ بحروف جر مثل De أي من أو الخاص بـ، وÀ أي إلى أو عند، وPour أي من أجل، وEn أي في أو بواسطة بحسب السياق، وAvec أي مع. مثال: Celles de ce marché sont très sucrées أي تلك الموجودة في هذا السوق حلوة جدًّا؛ الضمير Celles يعود على اسم مؤنث جمع مفهوم من السياق ويشير إلى أشياء موجودة في السوق. ومثال آخر: Je voudrais celui à 10dh le kilo أي أريد ذلك الذي يبلغ ثمنه عشرة دراهم للكيلوغرام؛ استُعمل Celui لأنه يعوض اسمًا مذكرًا مفردًا."
+      ],
+      "quiz": [
+        {
+          "q": "ما أشكال الضمائر الإشارية؟",
+          "options": [
+            "Celui وCelle وCeux وCelles",
+            "Ce وCette وCes وCet",
+            "Le وLa وLes"
+          ],
+          "answer": 0,
+          "explain": "أما Ce وCette وCes وCet فصفات إشارية."
+        },
+        {
+          "q": "ما الفرق بين الضمير الإشاري والصفة الإشارية؟",
+          "options": [
+            "الضمير يحل محل الاسم فلا يأتي الاسم بعده مباشرة",
+            "لا فرق",
+            "الضمير يأتي قبل الاسم دائمًا"
+          ],
+          "answer": 0,
+          "explain": "الصفة تسبق الاسم."
+        },
+        {
+          "q": "أي ضمير في Celles de ce marché sont très sucrées؟",
+          "options": [
+            "Celles لأنه يعود على مؤنث جمع",
+            "Celui",
+            "Ceux"
+          ],
+          "answer": 0,
+          "explain": "يشير إلى أشياء موجودة في السوق."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "استعمالات الضمائر الإشارية: الجملة الموصولة والتمييز",
+      "paragraphs": [
+        "الاستعمال الثاني: مع جملة موصولة. الجملة الموصولة جملة تتبع اسمًا أو ضميرًا وتقدم معلومات إضافية عنه، وتبدأ هنا بأدوات مثل Qui أي الذي، وQue أي الذي أو التي بحسب موقعها في الجملة، وOù أي حيث أو الذي يكون في مكان أو زمان. مثال: Celle qui chante le mieux gagne le prix أي التي تغني بأفضل طريقة تفوز بالجائزة؛ استُعمل Celle لأنها تعود على شخص مؤنث مفرد. ومثال: Ce sont ceux que j'ai vus hier أي إنهم الأشخاص الذين رأيتهم أمس؛ استُعمل Ceux لأنه يعود على أشخاص بصيغة المذكر الجمع.",
+        "الاستعمال الثالث: للتمييز بين شيء وآخر، ويقدم الملف شكلين. الأول là: يستعمل للإشارة إلى شيء أبعد في السياق، مثل Celui-là semble trop lourd أي ذلك يبدو ثقيلًا جدًّا. والثاني ci: يستعمل لاقتراح عنصر أو اختياره من بين عناصر متعددة، مثل Quelle chemise prend-on, celle-ci ou celle-là ? أي أي قميص نختار هذا أم ذاك؟ والفرق أن الصيغة الأولى تشير إلى شيء معين، والثانية تساعد على التمييز والاختيار بين العناصر.",
+        "تنبيه كتابي: وردت في النص صيغة la عند شرح الأولى، بينما يظهر المثال بصيغة Celui-là؛ لذلك اعتمدنا معنى المثال والسياق دون إخفاء اختلاف الكتابة."
+      ],
+      "quiz": [
+        {
+          "q": "ما الجملة الموصولة؟",
+          "options": [
+            "جملة تتبع اسمًا أو ضميرًا وتقدم معلومات إضافية عنه وتبدأ بـ Qui أو Que أو Où",
+            "جملة نفي",
+            "جملة استفهام فقط"
+          ],
+          "answer": 0,
+          "explain": "مثل Celle qui chante le mieux gagne le prix."
+        },
+        {
+          "q": "ما استعمال -ci و-là؟",
+          "options": [
+            "للتمييز والاختيار بين شيء وآخر",
+            "للنفي",
+            "لتحويل الجنس"
+          ],
+          "answer": 0,
+          "explain": "مثل celle-ci ou celle-là."
+        },
+        {
+          "q": "لماذا Ceux في Ce sont ceux que j'ai vus hier؟",
+          "options": [
+            "لأنه يعود على أشخاص بصيغة المذكر الجمع",
+            "لأنه مؤنث مفرد",
+            "لأنه ظرف"
+          ],
+          "answer": 0,
+          "explain": "إنهم الأشخاص الذين رأيتهم أمس."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "تمرين الضمائر الإشارية",
+      "paragraphs": [
+        "التمرين: Complétez par celui / celle / ceux / celles أي أكملوا باستعمال أحد الضمائر الإشارية الأربعة، بحسب الاسم الذي يحل محله. الجملة الأولى: Ce roman est intéressant, mais celui de Victor Hugo est un chef-d'œuvre أي هذه الرواية ممتعة لكن رواية فيكتور هوغو تحفة فنية؛ الإجابة Celui لأنها تعوض اسمًا مذكرًا مفردًا. الثانية: Cette robe est jolie, mais celle que tu portes pour la soirée est magnifique؛ الإجابة Celle لأنها تعوض اسمًا مؤنثًا مفردًا. الثالثة: Ces tableaux sont colorés, mais ceux du musée d'Orsay sont impressionnants أي هذه اللوحات ملونة لكن اللوحات الموجودة في متحف أورسي مثيرة للإعجاب؛ الإجابة Ceux لأن الاسم مذكر جمع. الرابعة: Ce film est drôle, mais celui que nous avons vu hier soir est hilarant؛ الإجابة Celui. الخامسة: Cette recette est bonne, mais celle de ma grand-mère est exceptionnelle أي هذه الوصفة جيدة لكن وصفة جدتي استثنائية؛ الإجابة Celle.",
+        "الجمل الأخيرة: السادسة Les propositions de ce candidat sont solides, mais celles de son adversaire sont plus convaincantes أي مقترحات هذا المرشح قوية لكن مقترحات منافسه أكثر إقناعًا؛ الإجابة Celles لأن المقترحات مؤنثة جمع. السابعة Ce parc est agréable, mais celui près de la rivière est plus calme أي هذه الحديقة ممتعة لكن الحديقة القريبة من النهر أكثر هدوءًا؛ الإجابة Celui كما ورد في الملف لأنه يعوض الاسم المذكر المفرد. الثامنة Cette technique de peinture est intéressante, mais celle des impressionnistes est fascinante؛ الإجابة Celle. التاسعة Cette solution est efficace, mais celle proposée par ton équipe est plus rapide؛ الإجابة Celle.",
+        "ومنهجية الإجابة: ابحث أولًا عن الاسم الذي يعوضه الضمير، وهو مفهوم من المقارنة بين الجملتين، ثم حدد جنسه وعدده، فاختر Celui أو Celle أو Ceux أو Celles؛ وقد يأتي الضمير مع مكمّل بحرف جر أو جملة موصولة أو صيغة تمييز ci أو là."
+      ],
+      "quiz": [
+        {
+          "q": "أكمل: Ces tableaux sont colorés, mais ___ du musée d'Orsay sont impressionnants.",
+          "options": [
+            "ceux",
+            "celui",
+            "celles"
+          ],
+          "answer": 0,
+          "explain": "الاسم مذكر جمع."
+        },
+        {
+          "q": "أكمل: Cette recette est bonne, mais ___ de ma grand-mère est exceptionnelle.",
+          "options": [
+            "celle",
+            "celui",
+            "ceux"
+          ],
+          "answer": 0,
+          "explain": "الوصفة مؤنث مفرد."
+        },
+        {
+          "q": "أكمل: Les propositions de ce candidat sont solides, mais ___ de son adversaire sont plus convaincantes.",
+          "options": [
+            "celles",
+            "celle",
+            "ceux"
+          ],
+          "answer": 0,
+          "explain": "المقترحات مؤنثة جمع."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "الضمائر الملكية Les pronoms possessifs: المفهوم والجدول",
+      "paragraphs": [
+        "الضمير الملكي يستعمل لتعويض اسم سبق ذكره، ويُستخدم وحده بدلًا من الاسم، ولا يأتي أمام اسم جديد ليصفه. مثال للفرق: الصفة الملكية Mon fauteuil أي مقعدي، والضمير الملكي Le mien أي المقعد الذي أملكه. فالصفة الملكية تأتي مع اسم، أما الضمير الملكي فيحل محل الاسم بالكامل. وقاعدة الاتفاق: يتغير الضمير الملكي بحسب جنس الاسم الذي يعوضه وعدده.",
+        "ومثال الملف: Paul croit que c'est son fauteuil أي يعتقد بول أن هذا مقعده. Mais il est temps qu'il apprenne que c'est le mien et non le sien ! أي لكن حان الوقت ليتعلم أن هذا مقعدي أنا وليس مقعده هو. Le mien يعوض Mon fauteuil، وLe sien يعوض Son fauteuil؛ والاسم Fauteuil مذكر مفرد لذلك استُعملت صيغة الضمير المذكر المفرد.",
+        "والجدول: للمتكلم المفرد Le mien وLa mienne وLes miens وLes miennes. للمخاطب المفرد Le tien وLa tienne وLes tiens وLes tiennes. للغائب المفرد Le sien وLa sienne وLes siens وLes siennes. للمتكلم الجمع Le nôtre وLa nôtre وLes nôtres للمذكر والمؤنث جمعًا. للمخاطب الجمع Le vôtre وLa vôtre وLes vôtres. للغائب الجمع Le leur وLa leur وLes leurs.",
+        "وانتبه إلى الفرق بين الصفة الملكية والضمير الملكي: Mon livre كتابي مقابل Le mien؛ Ma voiture سيارتي مقابل La mienne؛ Mes livres كتبي مقابل Les miens. المعنى قد يكون متقاربًا في العربية لكن الوظيفة مختلفة: الصفة تصاحب الاسم، والضمير يستبدله."
+      ],
+      "quiz": [
+        {
+          "q": "ما الفرق بين Mon fauteuil وLe mien؟",
+          "options": [
+            "الأول صفة ملكية مع اسم، والثاني ضمير ملكي يحل محل الاسم",
+            "لا فرق",
+            "الثاني جمع"
+          ],
+          "answer": 0,
+          "explain": "الضمير الملكي يُستخدم وحده."
+        },
+        {
+          "q": "ما صيغة المتكلم المفرد المؤنث؟",
+          "options": [
+            "La mienne",
+            "Le mien",
+            "Les miens"
+          ],
+          "answer": 0,
+          "explain": "وللمذكر الجمع Les miens وللمؤنث الجمع Les miennes."
+        },
+        {
+          "q": "ما صيغة الغائب الجمع للمذكر المفرد؟",
+          "options": [
+            "Le leur",
+            "Le sien",
+            "Le nôtre"
+          ],
+          "answer": 0,
+          "explain": "وLes leurs للجمع."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "تمرين الضمائر الملكية وتصحيحه",
+      "paragraphs": [
+        "التمرين: Réécris les phrases en remplaçant la partie soulignée par un pronom possessif أي أعد كتابة الجمل باستبدال الجزء الذي تحته خط بضمير ملكية مناسب. الأولى: Paul adore sa montre، التصحيح Paul adore la sienne لأن الساعة مؤنثة مفردة. الثانية: J'ai vu tes lunettes sur la table، التصحيح J'ai vu les tiennes sur la table، لأن النظارات مؤنثة جمع في الفرنسية. الثالثة: Nous avons terminé notre projet hier soir، التصحيح Nous avons terminé le nôtre hier soir، لأن المشروع مذكر مفرد. الرابعة: Claire montre ses dessins à ses amis، التصحيح Claire montre les siens à ses amis، لأن الرسومات مذكر جمع في الفرنسية.",
+        "الخامسة: Vous préférez vos places près de la scène، التصحيح Vous préférez les vôtres près de la scène، لأنها تعوض اسمًا جمعًا. السادسة: Les enfants ont choisi leurs jouets، التصحيح Les enfants ont choisi les leurs، لأنه يعود على ألعاب تخص مجموعة من الغائبين. السابعة: Marie aime sa robe rouge، التصحيح Marie aime la sienne، لأن الفستان مؤنث مفرد. الثامنة: Luc et moi avons préparé nos affaires pour le voyage، التصحيح Luc et moi avons préparé les nôtres pour le voyage، لأن الأغراض جمع.",
+        "ومنهجية الإجابة: حدد أولًا الشخص المالك، ثم جنس الاسم الذي يعوضه وعدده في اللغة الفرنسية، فاختر الصيغة من الجدول. ملاحظة علمية: تذكر منهجية الملف أن نظارات ورسومات وأغراض مؤنثة في العربية لكنها مذكرة جمع في الفرنسية؛ وهذه العبارة لا تنسجم مع تصحيحات الملف نفسه، فهو يعوض lunettes بـ Les tiennes. لذلك نعتمد التصحيحات كما وردت، وننبه إلى أن الأهم هو التأكد من جنس الاسم في الفرنسية نفسها لا في العربية."
+      ],
+      "quiz": [
+        {
+          "q": "ما التصحيح: Paul adore sa montre؟",
+          "options": [
+            "Paul adore la sienne",
+            "Paul adore le sien",
+            "Paul adore les siennes"
+          ],
+          "answer": 0,
+          "explain": "الساعة مؤنثة مفردة."
+        },
+        {
+          "q": "ما التصحيح: Nous avons terminé notre projet؟",
+          "options": [
+            "Nous avons terminé le nôtre",
+            "Nous avons terminé la nôtre",
+            "Nous avons terminé les nôtres"
+          ],
+          "answer": 0,
+          "explain": "المشروع مذكر مفرد."
+        },
+        {
+          "q": "ما التصحيح: Les enfants ont choisi leurs jouets؟",
+          "options": [
+            "Les enfants ont choisi les leurs",
+            "Les enfants ont choisi le leur",
+            "Les enfants ont choisi les siens"
+          ],
+          "answer": 0,
+          "explain": "يعود على ألعاب تخص مجموعة من الغائبين."
+        }
+      ]
+    }
+  ]
+}

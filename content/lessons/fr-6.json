@@ -1,0 +1,216 @@
+{
+  "id": "fr-6",
+  "subject": "fr",
+  "title": "ضمائر الفاعل وضمائر التوكيد",
+  "source": "اللغة الفرنسية — Complément de cours (Pr. Siham EL MIR)، المحاضرات كاملة، الصفحات 13 إلى 16",
+  "intro": "نبدأ قسم الضمائر: جدول ضمائر الفاعل التسعة وتمرين رسالة حسن إلى كريم، ثم ضمائر التوكيد Moi وToi وLui وEux واستعمالاتها الخمسة، وتمريني التوكيد بتصحيحهما.",
+  "parts": [
+    {
+      "id": 1,
+      "title": "مدخل الضمائر وجدول ضمائر الفاعل",
+      "paragraphs": [
+        "أهلًا بك في الدرس السادس، وهو بداية القسم الثالث: الضمائر Les pronoms. الضمائر تحل محل الأسماء لتجنب تكرارها، وأنواعها في الملف: ضمائر الفاعل مثل Je وTu وIl، وضمائر التوكيد مثل Moi وToi وLui واستعمالاتها الخمسة، والضمائر الإشارية Celui وCelle وCeux وCelles، والضمائر الملكية مثل Le mien وLa nôtre، ثم الضمائر الظرفية Y وEn، مع تمارين كاملة بتصحيحها.",
+        "جدول ضمائر الفاعل بحسب الشخص والعدد: المتكلم Je أنا في المفرد وNous نحن في الجمع. المخاطب Tu أنت وVous أنتم أو أنت بصيغة الاحترام. الغائب Il وElle وOn أي هو وهي والمرء في المفرد، وIls وElles أي هم وهن في الجمع.",
+        "وشرح الضمائر التسعة: Je أنا، يستعمل عندما يتحدث الشخص عن نفسه. Tu أنت، عند مخاطبة شخص واحد بصيغة غير رسمية. Il هو، للغائب المذكر. Elle هي، للغائبة المؤنثة. On المرء أو الناس، وقد يستعمل في سياقات أخرى بمعنى نحن بحسب الجملة. Nous نحن. Vous أنتم أو أنتن، ويستعمل أيضًا لمخاطبة شخص واحد بصيغة الاحترام. Ils هم، وتستعمل للمذكر الجمع أو مجموعة مختلطة. Elles هن، وتستعمل لمجموعة الإناث."
+      ],
+      "quiz": [
+        {
+          "q": "ما وظيفة الضمائر عمومًا؟",
+          "options": [
+            "تحل محل الأسماء لتجنب تكرارها",
+            "تصف الأسماء",
+            "تحدد جنس الاسم"
+          ],
+          "answer": 0,
+          "explain": "ومنها ضمائر الفاعل والتوكيد والإشارية والملكية والظرفية."
+        },
+        {
+          "q": "متى نستعمل Vous؟",
+          "options": [
+            "لمخاطبة جماعة أو شخص واحد بصيغة الاحترام",
+            "للمتكلم",
+            "للغائبة"
+          ],
+          "answer": 0,
+          "explain": "أما Tu فلمخاطبة شخص واحد بصيغة غير رسمية."
+        },
+        {
+          "q": "متى نستعمل Ils؟",
+          "options": [
+            "للمذكر الجمع أو مجموعة مختلطة",
+            "لمجموعة الإناث فقط",
+            "للمفرد"
+          ],
+          "answer": 0,
+          "explain": "ولمجموعة الإناث Elles."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "تمرين ضمائر الفاعل: رسالة حسن إلى كريم",
+      "paragraphs": [
+        "التمرين: Complétez avec le pronom sujet qui convient أي أكملوا بالضمير المناسب الذي يؤدي وظيفة الفاعل. يعرض الملف رسالة من حسن إلى كريم، وفيها فراغات يجب ملؤها.",
+        "Bonjour Karim أي مرحبًا كريم. Je t'appelle pour confirmer notre rendez-vous de demain أي أتصل بك لتأكيد موعدنا غدًا؛ استعملنا Je لأن المتحدث هو حسن أي المتكلم. Mon frère viendra avec moi : il veut te rencontrer أي سيأتي أخي معي فهو يريد لقاءك؛ استعملنا Il لأنه يعود على الأخ وهو اسم مذكر مفرد. Ma sœur aussi : elle trouve ton projet très intéressant أي وأختي أيضًا فهي ترى أن مشروعك مثير للاهتمام جدًّا؛ استعملنا Elle لأن الحديث عن الأخت.",
+        "De notre côté, nous arrivons vers 10h أي من جهتنا سنصل حوالي الساعة العاشرة؛ استعملنا Nous لأن المتحدث يتحدث عن نفسه وعن الأشخاص الذين معه. Et vous, à quelle heure vous préférez commencer la réunion ? أي وأنتم في أي ساعة تفضلون بدء الاجتماع؛ استعملنا Vous لأن المخاطَب مجموعة من الأشخاص أو شخص يُخاطب بصيغة الاحترام. Les collègues t'attendent aussi : ils ont plusieurs questions à te poser أي الزملاء ينتظرونك أيضًا فلديهم عدة أسئلة؛ استعملنا Ils لأن الاسم زملاء وهو جمع. ثم À bientôt, Hassan أي إلى اللقاء قريبًا حسن.",
+        "وخلاصة التمرين، الإجابات بالترتيب: Je، Il، Elle، Nous، Vous، Ils. والهدف معرفة الضمير الذي يناسب الشخص والعدد في الجملة مع وضوح المعنى وتجنب تكرار الأسماء."
+      ],
+      "quiz": [
+        {
+          "q": "أكمل: Mon frère viendra avec moi : ___ veut te rencontrer.",
+          "options": [
+            "il",
+            "elle",
+            "nous"
+          ],
+          "answer": 0,
+          "explain": "يعود الضمير على الأخ وهو مذكر مفرد."
+        },
+        {
+          "q": "أكمل: Les collègues t'attendent : ___ ont plusieurs questions.",
+          "options": [
+            "ils",
+            "il",
+            "elles"
+          ],
+          "answer": 0,
+          "explain": "الزملاء جمع."
+        },
+        {
+          "q": "أكمل: De notre côté, ___ arrivons vers 10h.",
+          "options": [
+            "nous",
+            "je",
+            "vous"
+          ],
+          "answer": 0,
+          "explain": "المتحدث يتحدث عن نفسه وعمن معه."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "ضمائر التوكيد Les pronoms toniques: الجدول والاستعمال الأول",
+      "paragraphs": [
+        "ضمائر التوكيد تستعمل لتوكيد الشخص أو لإبرازه، كما تأتي في مواضع معينة لا نستعمل فيها ضمائر الفاعل العادية. وجدولها مقابل ضمائر الفاعل كما ورد في الملف: Je يقابله Moi أنا؛ Tu يقابله Toi أنت؛ Il يقابله Lui هو؛ Elle يقابله Elle هي؛ Nous يقابله Nous نحن؛ Vous يقابله Vous أنتم؛ Ils يقابله Eux هم؛ Elles يقابله Elles هن.",
+        "الاستعمال الأول: توكيد الفاعل Pour renforcer le sujet؛ نضيف ضمير التوكيد عندما نريد التشديد على شخص معين أو إبراز أنه هو المقصود. أمثلة: Moi, je commence à huit heures أي أما أنا فأبدأ في الساعة الثامنة، واستُعمل Moi لتوكيد المتكلم. Toi, tu parles très bien français أي أما أنت فتتحدث الفرنسية جيدًا جدًّا. Lui, il préfère rester à la maison أي أما هو فيفضل البقاء في المنزل.",
+        "ويعرض الملف أربعة استعمالات في هذه الصفحة، ويضيف استعمالًا خامسًا في الصفحة التالية."
+      ],
+      "quiz": [
+        {
+          "q": "ما ضمير التوكيد المقابل لـ Je؟",
+          "options": [
+            "Moi",
+            "Toi",
+            "Lui"
+          ],
+          "answer": 0,
+          "explain": "وTu يقابله Toi، وIl يقابله Lui، وIls يقابله Eux."
+        },
+        {
+          "q": "ما ضمير التوكيد المقابل لـ Ils؟",
+          "options": [
+            "Eux",
+            "Elles",
+            "Lui"
+          ],
+          "answer": 0,
+          "explain": "وElles يبقى Elles."
+        },
+        {
+          "q": "ما وظيفة الاستعمال الأول؟",
+          "options": [
+            "توكيد الفاعل والتشديد على أنه المقصود",
+            "الربط بين جملتين",
+            "النفي"
+          ],
+          "answer": 0,
+          "explain": "مثل Moi, je commence à huit heures."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "الاستعمالات من الثاني إلى الخامس لضمائر التوكيد",
+      "paragraphs": [
+        "الاستعمال الثاني: إبراز شخص معين في الجملة. يسمي الملف هذا الأسلوب Mise en relief أي إبراز عنصر من عناصر الجملة وتسليط الضوء عليه، ويستعمل التركيب C'est … qui أي إنه الشخص الذي قام بالفعل. أمثلة: C'est moi qui ai oublié les clés أي أنا الذي نسيت المفاتيح؛ C'est elle qui a gagné le concours أي هي التي فازت بالمسابقة؛ Ce sont eux qui viennent demain أي هم الذين سيأتون غدًا. والفكرة تخصيص شخص معين وإبرازه باعتباره صاحب الفعل.",
+        "الاستعمال الثالث: عند الجمع بين شخصين أو أكثر Coordination، أي الربط بينهما بحرف العطف و. أمثلة: Karim et moi, nous allons au marché أي كريم وأنا سنذهب إلى السوق؛ Toi et elle, vous faites l'exercice ensemble أي أنت وهي تقومان بالتمرين معًا. ولاحظ أن الضمير المستعمل يتبع الأشخاص الذين يتحدث عنهم.",
+        "الاستعمال الرابع: بعد كلمتي Aussi أي أيضًا، وNon plus أي أيضًا في سياق النفي. أمثلة: Moi aussi, j'aime ce film أي أنا أيضًا أحب هذا الفيلم؛ Lui non plus, il ne comprend pas أي هو أيضًا لا يفهم. والضمير هنا يبرز الشخص الذي يشترك مع شخص آخر في الموقف نفسه، سواء كان مثبتًا أو منفيًّا.",
+        "الاستعمال الخامس: بعد حروف الجر Après une préposition. يذكر الملف أننا نستعمل ضمائر التوكيد بعد بعض حروف الجر والتراكيب التي تتطلبها، مثل Chez أي عند أو لدى، وPour أي من أجل، وAvec أي مع، وÀ أي إلى أو عند بحسب السياق. أمثلة: Je déjeune avec elle أي أتناول الغداء معها؛ Nous partons chez eux أي نذهب إلى منزلهم؛ Ce cadeau est pour toi أي هذه الهدية لك. إذن عندما يأتي الضمير بعد حرف جر نستعمل الصيغة المؤكدة، ولا نستعمل بالضرورة ضمير الفاعل العادي."
+      ],
+      "quiz": [
+        {
+          "q": "ما التركيب المستعمل في إبراز شخص معين Mise en relief؟",
+          "options": [
+            "C'est … qui",
+            "Il y a … que",
+            "Ne … pas"
+          ],
+          "answer": 0,
+          "explain": "مثل C'est moi qui ai oublié les clés."
+        },
+        {
+          "q": "أكمل: ___ aussi, j'aime ce film.",
+          "options": [
+            "Moi",
+            "Je",
+            "Mon"
+          ],
+          "answer": 0,
+          "explain": "بعد aussi أو non plus نستعمل ضمير التوكيد."
+        },
+        {
+          "q": "ما الصواب بعد حرف الجر avec؟",
+          "options": [
+            "Je déjeune avec elle",
+            "Je déjeune avec il",
+            "Je déjeune avec je"
+          ],
+          "answer": 0,
+          "explain": "بعد حروف الجر نستعمل ضمير التوكيد."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "تمرينا ضمائر التوكيد وتصحيحهما",
+      "paragraphs": [
+        "التمرين الأول: Remplace le groupe nominal entre parenthèses par le pronom tonique qui convient أي استبدل المجموعة الاسمية بين القوسين بضمير التوكيد المناسب. 1) Hugo pense à (je): الجواب moi. 2) Hugo pense à (Marie): الجواب elle. 3) Hugo pense à (tu): الجواب toi. 4) Hugo pense à (Philippe): الجواب lui. 5) Hugo pense à (moi + mes amis): الجواب nous، لأن المجموعة تشمل المتكلم وأصدقاءه. 6) Hugo pense à (toi + tes amis): الجواب vous، لأن الحديث عن المخاطب ومجموعة معه. 7) Hugo pense à (ses parents): الجواب eux، لأن الحديث عن أشخاص بصيغة الجمع. والفعل Penser à أي التفكير في شخص يأتي متبوعًا بضمير التوكيد عندما يكون المقصود شخصًا.",
+        "التمرين الثاني: Complétez avec le pronom tonique qui convient بعد تركيب C'est … qui. 1) C'est Paul qui a acheté le gâteau ? Oui, c'est lui. 2) C'est Sophie qui a préparé le dîner ? Oui, c'est elle؛ وقد وردت كلمة prépar في الملف بهذا الشكل وتبدو ناقصة في الكتابة الأصلية. 3) C'est nous qui allons au parc demain ? Oui, c'est nous. 4) C'est eux qui ont rangé la salle ? Oui, c'est eux. 5) C'est elle qui a gagné le concours ? Oui, c'est elle. 6) C'est toi et moi qui faisons le projet ? Oui, c'est nous. 7) C'est eux et elles qui chantent à la fête ? Oui, c'est eux.",
+        "تنبيه علمي حول التصحيح: نقلنا الإجابات كما وردت في الملف، بما فيها بعض الصيغ التي قد تبدو غير منسجمة مع الصياغة المعيارية التي تعرضها قواعد اللغة الفرنسية؛ فلم نغيّر نص التصحيح الأصلي."
+      ],
+      "quiz": [
+        {
+          "q": "أكمل: Hugo pense à (Philippe) → Hugo pense à ___",
+          "options": [
+            "lui",
+            "elle",
+            "eux"
+          ],
+          "answer": 0,
+          "explain": "فيليب مذكر مفرد."
+        },
+        {
+          "q": "أكمل: Hugo pense à (moi + mes amis) → à ___",
+          "options": [
+            "nous",
+            "vous",
+            "moi"
+          ],
+          "answer": 0,
+          "explain": "المجموعة تشمل المتكلم وأصدقاءه."
+        },
+        {
+          "q": "ما جواب: C'est toi et moi qui faisons le projet ? Oui, c'est ___",
+          "options": [
+            "nous",
+            "vous",
+            "eux"
+          ],
+          "answer": 0,
+          "explain": "كما ورد في تصحيح الملف."
+        }
+      ]
+    }
+  ]
+}
