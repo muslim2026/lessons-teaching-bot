@@ -22,6 +22,7 @@ A ready Telegram bot (no AI at runtime) that teaches lessons in Arabic. For each
 
 ## What users see
 - Menu, subject page (🎧 ready, 🔜 being prepared, ✅ all parts tested), lesson page, parts.
+- Navigation inside a lesson: after each part's text and voice, «التالي» opens the next part of the same lesson (the last part shows «إنهاء الدرس» and a completion screen). The bot never jumps to another lesson by itself. Only the user's current position (lesson + part) is stored; the main menu shows «متابعة» to resume it, and it is cleared when the lesson is finished.
 - Quiz: one question per message, instant feedback with reason, score, then next part / replay / retake.
 - `/progress`: best score per tested part. Progress is kept in SQLite.
 - Works in private chats only.
@@ -45,7 +46,7 @@ Add `content/lessons/<subject>-<n>.json` (same shape as `tafsir-1.json`), set it
 ```sh
 python -m unittest discover -s tests -v
 ```
-19 tests, all passing. They cover menu, group ignore, quiz flow, wrong answers, double taps, skipped questions, persistence, audio upload and cache, content validity.
+25 tests, all passing. They cover menu, group ignore, quiz flow, wrong answers, double taps, skipped questions, persistence, audio upload and cache, content validity.
 
 ## Status
 - Content: 65/65 lessons with written explanation, voice and quiz.
