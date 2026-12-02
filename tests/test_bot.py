@@ -24,6 +24,11 @@ def make(audio_dir=None):
     return b, api, store, tmp
 
 def msg(text, cid=1): return {"message": {"chat": {"id": cid, "type": "private"}, "text": text}}
+def b_lessons():
+    b, api, store, tmp = make()
+    return b.lessons
+
+
 def cb(data, cid=1, mid=5): return {"callback_query": {"id": "q", "data": data, "message": {"message_id": mid, "chat": {"id": cid, "type": "private"}}}}
 
 class ContentTests(unittest.TestCase):
@@ -93,6 +98,32 @@ class FlowTests(unittest.TestCase):
             if qi + 1 < len(quiz): b.handle(cb("N:tafsir-1:1:%d" % (qi + 1)))
         self.assertIn("3 من 3", api.texts()[-1])
         self.assertEqual(store.results(1, "tafsir-1")[1][0], 3)
+    def test_options_shuffled_but_answers_still_correct(self):
+        b, api, store, tmp = make()
+        b.handle(cb("Q:tafsir-1:1"))
+        q = b.lessons["tafsir-1"]["parts"][0]["quiz"][0]
+        rows = api.last_markup()["inline_keyboard"]
+        shown = [r[0]["text"] for r in rows]
+        self.assertEqual(sorted(shown), sorted(q["options"]))
+        for r in rows:  # every button still carries its option's ORIGINAL index
+            self.assertEqual(q["options"][int(r[0]["callback_data"].split(":")[-1])], r[0]["text"])
+        # the button showing the correct text is the one that scores
+        good = [r for r in rows if r[0]["text"] == q["options"][q["answer"]]][0][0]["callback_data"]
+        b.handle(cb(good))
+        self.assertNotIn("❌", api.texts()[-1])
+
+    def test_shuffle_spreads_correct_position_and_is_stable(self):
+        counts = [0, 0, 0]
+        for lid, lesson in b_lessons().items():
+            for part in lesson["parts"]:
+                for qi, q in enumerate(part["quiz"]):
+                    o1 = bot.option_order(lid, part["id"], qi, 3)
+                    self.assertEqual(o1, bot.option_order(lid, part["id"], qi, 3))
+                    self.assertEqual(sorted(o1), [0, 1, 2])
+                    counts[o1.index(q["answer"])] += 1
+        total = sum(counts)
+        self.assertTrue(all(c > total * 0.25 for c in counts), counts)
+
     def test_wrong_answer_and_double_tap(self):
         b, api, store, _ = make(); b.handle(cb("Q:tafsir-1:2"))
         q = b.lessons["tafsir-1"]["parts"][1]["quiz"][0]
