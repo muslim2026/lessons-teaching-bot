@@ -13,6 +13,7 @@ import json
 import logging
 import mimetypes
 import os
+import random
 import signal
 import sqlite3
 import sys
@@ -231,6 +232,13 @@ def kb(rows):
     return {"inline_keyboard": [[{"text": t, "callback_data": d} for (t, d) in row] for row in rows]}
 
 
+def option_order(lid, n, qi, count):
+    """Display order of a question's options: a stable shuffle seeded by the question id."""
+    order = list(range(count))
+    random.Random("%s:%d:%d" % (lid, n, qi)).shuffle(order)
+    return order
+
+
 class LessonsBot:
     def __init__(self, api, store, catalog, audio_dir=AUDIO_DIR):
         self.api = api
@@ -358,7 +366,11 @@ class LessonsBot:
         lesson = self.lesson_of(lid)
         part = self.part_of(lesson, n)
         q = part["quiz"][qi]
-        rows = [[(opt, "A:%s:%d:%d:%d" % (lid, n, qi, oi))] for oi, opt in enumerate(q["options"])]
+        # Options are shown in a fixed shuffled order (stable per question, so a
+        # re-sent question looks the same). Buttons still carry the ORIGINAL option
+        # index, so answer checking is unchanged.
+        rows = [[(q["options"][oi], "A:%s:%d:%d:%d" % (lid, n, qi, oi))]
+                for oi in option_order(lid, n, qi, len(q["options"]))]
         self.send(chat_id, "سؤال %d من %d\n\n%s" % (qi + 1, len(part["quiz"]), q["q"]), kb(rows))
 
     def start_quiz(self, chat_id, lid, n):
