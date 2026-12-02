@@ -34,7 +34,8 @@ log = logging.getLogger("lessons-teaching-bot")
 def load_catalog(content_dir=CONTENT_DIR):
     """Return (subjects, lessons, finals). subjects: list from catalog.json with each lesson's
     'ready' flag; lessons: dict id -> full lesson content for authored lessons; finals:
-    optional final-quiz sets from final_quizzes.json ({'lessons':{}, 'axes':[], 'subjects':{}})."""
+    optional final-quiz sets merged from content/finals/*.json (one file per subject,
+    each {'lessons':{}, 'axes':[], 'subjects':{}}; kept small so the web editor can manage them)."""
     with open(os.path.join(content_dir, "catalog.json"), encoding="utf-8") as f:
         subjects = json.load(f)["subjects"]
     lessons = {}
@@ -46,13 +47,16 @@ def load_catalog(content_dir=CONTENT_DIR):
                     lessons[l["id"]] = json.load(f)
                 l["ready"] = True
     finals = {"lessons": {}, "axes": [], "subjects": {}}
-    fq_path = os.path.join(content_dir, "final_quizzes.json")
-    if os.path.exists(fq_path):
-        with open(fq_path, encoding="utf-8") as f:
-            fq = json.load(f)
-        finals["lessons"] = fq.get("lessons", {})
-        finals["axes"] = fq.get("axes", [])
-        finals["subjects"] = fq.get("subjects", {})
+    finals_dir = os.path.join(content_dir, "finals")
+    if os.path.isdir(finals_dir):
+        for name in sorted(os.listdir(finals_dir)):
+            if not name.endswith(".json"):
+                continue
+            with open(os.path.join(finals_dir, name), encoding="utf-8") as f:
+                fq = json.load(f)
+            finals["lessons"].update(fq.get("lessons", {}))
+            finals["axes"].extend(fq.get("axes", []))
+            finals["subjects"].update(fq.get("subjects", {}))
     return subjects, lessons, finals
 
 
