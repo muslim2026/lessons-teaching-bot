@@ -1,0 +1,47 @@
+[
+ {
+  "script": "audio_scripts/tafsir-12/part1_1.txt",
+  "ogg": "audio/tafsir-12/part1_1.ogg",
+  "words": 158
+ },
+ {
+  "script": "audio_scripts/tafsir-12/part1_2.txt",
+  "ogg": "audio/tafsir-12/part1_2.ogg",
+  "words": 174
+ },
+ {
+  "script": "audio_scripts/tafsir-12/part2_1.txt",
+  "ogg": "audio/tafsir-12/part2_1.ogg",
+  "words": 164
+ },
+ {
+  "script": "audio_scripts/tafsir-12/part2_2.txt",
+  "ogg": "audio/tafsir-12/part2_2.ogg",
+  "words": 171
+ },
+ {
+  "script": "audio_scripts/tafsir-12/part3.txt",
+  "ogg": "audio/tafsir-12/part3.ogg",
+  "words": 330
+ },
+ {
+  "script": "audio_scripts/tafsir-12/part4_1.txt",
+  "ogg": "audio/tafsir-12/part4_1.ogg",
+  "words": 170
+ },
+ {
+  "script": "audio_scripts/tafsir-12/part4_2.txt",
+  "ogg": "audio/tafsir-12/part4_2.ogg",
+  "words": 167
+ },
+ {
+  "script": "audio_scripts/tafsir-12/part5_1.txt",
+  "ogg": "audio/tafsir-12/part5_1.ogg",
+  "words": 187
+ },
+ {
+  "script": "audio_scripts/tafsir-12/part5_2.txt",
+  "ogg": "audio/tafsir-12/part5_2.ogg",
+  "words": 169
+ }
+]
