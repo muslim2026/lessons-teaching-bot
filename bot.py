@@ -90,6 +90,8 @@ class Store:
               user_id INTEGER, lesson TEXT, part INTEGER,
               best INTEGER, total INTEGER, attempts INTEGER,
               PRIMARY KEY(user_id, lesson, part));
+            CREATE TABLE IF NOT EXISTS position(
+              user_id INTEGER PRIMARY KEY, lesson TEXT, part INTEGER);
             CREATE TABLE IF NOT EXISTS audio_cache(
               key TEXT PRIMARY KEY, file_id TEXT);
             """
@@ -158,6 +160,17 @@ class Store:
             (uid, lesson),
         ).fetchall()
         return {r[0]: r[1:] for r in rows}
+
+    def set_position(self, uid, lesson, part):
+        self.db.execute("INSERT OR REPLACE INTO position VALUES(?,?,?)", (uid, lesson, part))
+        self.db.commit()
+
+    def get_position(self, uid):
+        return self.db.execute("SELECT lesson, part FROM position WHERE user_id=?", (uid,)).fetchone()
+
+    def clear_position(self, uid):
+        self.db.execute("DELETE FROM position WHERE user_id=?", (uid,))
+        self.db.commit()
 
     def get_file_id(self, key):
         r = self.db.execute("SELECT file_id FROM audio_cache WHERE key=?", (key,)).fetchone()
@@ -276,6 +289,9 @@ class LessonsBot:
         for s in self.subjects:
             ready = sum(1 for l in s["lessons"] if l["ready"])
             rows.append([("%s (%d دروس)" % (s["name"], len(s["lessons"])), "S:%s" % s["id"])])
+        pos = self.store.get_position(chat_id)
+        if pos and self.lesson_of(pos[0]) and self.part_of(self.lesson_of(pos[0]), pos[1]):
+            rows.insert(0, [("متابعة: %s، الجزء %d" % (self.lesson_of(pos[0])["title"], pos[1]), "R")])
         rows.append([("تقدمي", "PR")])
         self.send(
             chat_id,
@@ -333,6 +349,7 @@ class LessonsBot:
         part = self.part_of(lesson, n) if lesson else None
         if not part:
             return self.home(chat_id)
+        self.store.set_position(chat_id, lid, n)
         self.send(chat_id, "%s\nالجزء %d من %d\n%s" % (lesson["title"], n, len(lesson["parts"]), part["title"]))
         for chunk in split_text(part["paragraphs"]):
             self.send(chat_id, chunk)
@@ -343,9 +360,33 @@ class LessonsBot:
                 self.send_voice(chat_id, path)
         self.send(
             chat_id,
-            "إذا انتهيت من القراءة أو الاستماع، ابدأ الاختبار البسيط (%d أسئلة)." % len(part["quiz"]),
-            kb([[("ابدأ الاختبار", "Q:%s:%d" % (lid, n))], [("قائمة الدرس", "L:%s" % lid)]]),
+            "إذا انتهيت من القراءة أو الاستماع، ابدأ الاختبار البسيط (%d أسئلة)، أو انتقل إلى الجزء التالي من الدرس." % len(part["quiz"]),
+            kb([[("ابدأ الاختبار", "Q:%s:%d" % (lid, n))],
+                [("التالي" if self.part_of(lesson, n + 1) else "إنهاء الدرس", "T:%s:%d" % (lid, n))],
+                [("قائمة الدرس", "L:%s" % lid)]]),
         )
+
+    def next_part(self, chat_id, lid, n):
+        """«التالي»: the next part of the SAME lesson; after the last part, lesson completion.
+        Never moves to another lesson."""
+        lesson = self.lesson_of(lid)
+        if not lesson or not self.part_of(lesson, n):
+            return self.home(chat_id)
+        if self.part_of(lesson, n + 1):
+            return self.show_part(chat_id, lid, n + 1)
+        self.store.clear_position(chat_id)
+        self.send(
+            chat_id,
+            "أنهيت جميع أجزاء درس «%s». بارك الله فيك.\n\nيمكنك العودة إلى قائمة الدرس أو اختيار درس آخر من المادة." % lesson["title"],
+            kb([[("قائمة الدرس", "L:%s" % lid), ("دروس المادة", "S:%s" % self.subject_of[lid])],
+                [("المواد", "H")]]),
+        )
+
+    def resume(self, chat_id):
+        pos = self.store.get_position(chat_id)
+        if not pos or not self.lesson_of(pos[0]) or not self.part_of(self.lesson_of(pos[0]), pos[1]):
+            return self.home(chat_id)
+        self.show_part(chat_id, pos[0], pos[1])
 
     def send_voice(self, chat_id, path):
         key = "%s:%d" % (os.path.relpath(path, self.audio_dir), os.path.getsize(path))
@@ -422,6 +463,7 @@ class LessonsBot:
             rows.append([("الجزء التالي", "P:%s:%d" % (lid, n + 1))])
         else:
             msg += "\n\nأنهيت جميع أجزاء هذا الدرس. بارك الله فيك."
+            self.store.clear_position(chat_id)
         rows.append([("أعد الشرح", "P:%s:%d" % (lid, n)), ("أعد الاختبار", "Q:%s:%d" % (lid, n))])
         rows.append([("قائمة الدرس", "L:%s" % lid), ("دروس المادة", "S:%s" % self.subject_of[lid])])
         rows.append([("المواد", "H")])
@@ -491,6 +533,10 @@ class LessonsBot:
                 self.lesson_intro(chat_id, f[1])
             elif k == "P":
                 self.show_part(chat_id, f[1], int(f[2]))
+            elif k == "T":
+                self.next_part(chat_id, f[1], int(f[2]))
+            elif k == "R":
+                self.resume(chat_id)
             elif k == "Q":
                 self.start_quiz(chat_id, f[1], int(f[2]))
             elif k == "N":
