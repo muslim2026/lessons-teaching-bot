@@ -32,8 +32,9 @@ log = logging.getLogger("lessons-teaching-bot")
 
 # ---------------------------------------------------------------- content
 def load_catalog(content_dir=CONTENT_DIR):
-    """Return (subjects, lessons). subjects: list from catalog.json with each lesson's
-    'ready' flag; lessons: dict id -> full lesson content for authored lessons."""
+    """Return (subjects, lessons, finals). subjects: list from catalog.json with each lesson's
+    'ready' flag; lessons: dict id -> full lesson content for authored lessons; finals:
+    optional final-quiz sets from final_quizzes.json ({'lessons':{}, 'axes':[], 'subjects':{}})."""
     with open(os.path.join(content_dir, "catalog.json"), encoding="utf-8") as f:
         subjects = json.load(f)["subjects"]
     lessons = {}
@@ -44,7 +45,15 @@ def load_catalog(content_dir=CONTENT_DIR):
                 with open(os.path.join(content_dir, l["file"]), encoding="utf-8") as f:
                     lessons[l["id"]] = json.load(f)
                 l["ready"] = True
-    return subjects, lessons
+    finals = {"lessons": {}, "axes": [], "subjects": {}}
+    fq_path = os.path.join(content_dir, "final_quizzes.json")
+    if os.path.exists(fq_path):
+        with open(fq_path, encoding="utf-8") as f:
+            fq = json.load(f)
+        finals["lessons"] = fq.get("lessons", {})
+        finals["axes"] = fq.get("axes", [])
+        finals["subjects"] = fq.get("subjects", {})
+    return subjects, lessons, finals
 
 
 def split_text(paragraphs, limit=MAX_TEXT):
@@ -256,10 +265,21 @@ class LessonsBot:
     def __init__(self, api, store, catalog, audio_dir=AUDIO_DIR):
         self.api = api
         self.store = store
-        self.subjects, self.lessons = catalog
+        self.subjects, self.lessons, self.finals = catalog
         self.subject_by_id = {s["id"]: s for s in self.subjects}
         self.subject_of = {l["id"]: s["id"] for s in self.subjects for l in s["lessons"]}
         self.audio_dir = audio_dir
+        # Final-quiz sets, keyed by one id space: lesson ids ("sarf-1"), axis ids
+        # ("sarf-a1"), subject ids ("sarf"). Each entry: {"title", "questions", "sid"}.
+        self.final_sets = {}
+        for lid, v in self.finals["lessons"].items():
+            self.final_sets[lid] = {"title": v["title"], "questions": v["questions"],
+                                    "sid": self.subject_of.get(lid, "")}
+        for ax in self.finals["axes"]:
+            self.final_sets[ax["id"]] = {"title": ax["title"], "questions": ax["questions"],
+                                         "sid": ax["subject"]}
+        for sid, v in self.finals["subjects"].items():
+            self.final_sets[sid] = {"title": v["title"], "questions": v["questions"], "sid": sid}
 
     # -- helpers
     def send(self, chat_id, text, markup=None):
@@ -310,6 +330,8 @@ class LessonsBot:
             if l["ready"] and len(res) == len(self.lessons[l["id"]]["parts"]):
                 mark = "✅ "
             rows.append([("%s%d. %s" % (mark, l["n"], l["title"]), "L:%s" % l["id"])])
+        if any(l["id"] in self.final_sets for l in s["lessons"]):
+            rows.append([("اختبارات المادة النهائية", "FQ:%s" % sid)])
         rows.append([("المواد", "H")])
         ready = sum(1 for l in s["lessons"] if l["ready"])
         self.send(
@@ -341,6 +363,12 @@ class LessonsBot:
                 mark = " ✅ (%d/%d)" % (res[p["id"]][0], res[p["id"]][1])
             rows.append([("%d. %s%s" % (p["id"], p["title"], mark), "P:%s:%d" % (lid, p["id"]))])
         rows.append([("دروس المادة", "S:%s" % sid), ("المواد", "H")])
+        if lid in self.final_sets:
+            res_f = self.store.results(chat_id, "F:" + lid)
+            mark_f = ""
+            if 0 in res_f:
+                mark_f = " ✅ (%d/%d)" % (res_f[0][0], res_f[0][1])
+            rows.insert(-1, [("الاختبار النهائي للدرس%s" % mark_f, "FS:%s" % lid)])
         self.send(chat_id, "%s\n%s\n\n%s\n\nالمصدر: %s\n\nاختر الجزء الذي تريده:" % (
             s["name"], lesson["title"], lesson["intro"], lesson["source"]), kb(rows))
 
@@ -399,6 +427,94 @@ class LessonsBot:
             kb([[("قائمة الدرس", "L:%s" % lid), ("دروس المادة", "S:%s" % self.subject_of[lid])],
                 [("المواد", "H")]]),
         )
+
+    # -- final quizzes (one per lesson, one per axis, one per subject)
+    def final_quizzes_menu(self, chat_id, sid):
+        """The quizzes menu of one subject: a final quiz per lesson, one per axis
+        (where lessons group naturally), and one comprehensive quiz for the subject."""
+        s = self.subject_by_id.get(sid)
+        if not s:
+            return self.home(chat_id)
+        rows = []
+        for ax in self.finals["axes"]:
+            if ax["subject"] == sid:
+                rows.append([("محور: %s" % ax["title"], "FS:%s" % ax["id"])])
+        for l in s["lessons"]:
+            if l["id"] in self.final_sets:
+                mark = ""
+                res = self.store.results(chat_id, "F:" + l["id"])
+                if 0 in res:
+                    mark = " ✅ (%d/%d)" % (res[0][0], res[0][1])
+                rows.append([("نهائي الدرس %d: %s%s" % (l["n"], l["title"], mark), "FS:%s" % l["id"])])
+        if sid in self.final_sets:
+            rows.append([("الاختبار الشامل للمادة", "FS:%s" % sid)])
+        rows.append([("دروس المادة", "S:%s" % sid), ("المواد", "H")])
+        self.send(
+            chat_id,
+            "%s\nالاختبارات النهائية\n\nهذه اختبارات اختيارية أعمّ وأشمل من اختبارات الأجزاء: لكل درس اختبار نهائي، ولكل محور يجمع دروسًا متقاربة اختبار، وللمادة كلها اختبار شامل. اختر ما تريد:" % s["name"],
+            kb(rows),
+        )
+
+    def final_set(self, set_id):
+        return self.final_sets.get(set_id)
+
+    def ask_final(self, chat_id, set_id, qi):
+        fs = self.final_set(set_id)
+        q = fs["questions"][qi]
+        rows = [[(q["options"][oi], "FA:%s:%d:%d" % (set_id, qi, oi))]
+                for oi in option_order("F:" + set_id, 0, qi, len(q["options"]))]
+        self.send(chat_id, "%s\nسؤال %d من %d\n\n%s" % (fs["title"], qi + 1, len(fs["questions"]), q["q"]), kb(rows))
+
+    def start_final(self, chat_id, set_id):
+        fs = self.final_set(set_id)
+        if not fs:
+            return self.home(chat_id)
+        self.store.start_quiz(chat_id, "F:" + set_id, 0)
+        self.ask_final(chat_id, set_id, 0)
+
+    def answer_final(self, chat_id, message_id, set_id, qi, oi):
+        fs = self.final_set(set_id)
+        st = self.store.quiz_state(chat_id, "F:" + set_id, 0)
+        if not fs or st is None or st[0] != qi or qi >= len(fs["questions"]):
+            return "هذا السؤال أُجيب عليه من قبل"
+        q = fs["questions"][qi]
+        correct = oi == q["answer"]
+        self.store.record_answer(chat_id, "F:" + set_id, 0, correct)
+        try:
+            self.api.call("editMessageReplyMarkup",
+                          {"chat_id": chat_id, "message_id": message_id, "reply_markup": {"inline_keyboard": []}})
+        except TelegramError:
+            pass
+        if correct:
+            head = "✅ إجابة صحيحة."
+        else:
+            head = "❌ ليست صحيحة. الإجابة الصحيحة: %s" % q["options"][q["answer"]]
+        total = len(fs["questions"])
+        if qi + 1 < total:
+            nxt = kb([[("السؤال التالي", "FN:%s:%d" % (set_id, qi + 1))]])
+            self.send(chat_id, "%s\n\n%s" % (head, q["explain"]), nxt)
+        else:
+            self.send(chat_id, "%s\n\n%s" % (head, q["explain"]))
+            self.finish_final(chat_id, set_id)
+        return None
+
+    def finish_final(self, chat_id, set_id):
+        fs = self.final_set(set_id)
+        score = self.store.quiz_state(chat_id, "F:" + set_id, 0)[1]
+        total = len(fs["questions"])
+        self.store.finish_quiz(chat_id, "F:" + set_id, 0, score, total)
+        if score == total:
+            msg = "ما شاء الله، نتيجتك %d من %d في «%s»." % (score, total, fs["title"])
+        elif score >= total * 2 // 3:
+            msg = "نتيجتك %d من %d في «%s». جيد، وراجع ما أخطأت فيه." % (score, total, fs["title"])
+        else:
+            msg = "نتيجتك %d من %d في «%s». الأفضل أن تراجع الدروس ثم تعيد الاختبار." % (score, total, fs["title"])
+        sid = fs["sid"]
+        rows = [[("أعد الاختبار", "FS:%s" % set_id)]]
+        if sid:
+            rows.append([("اختبارات المادة", "FQ:%s" % sid), ("دروس المادة", "S:%s" % sid)])
+        rows.append([("المواد", "H")])
+        self.send(chat_id, msg, kb(rows))
 
     def resume(self, chat_id):
         pos = self.store.get_position(chat_id)
@@ -505,6 +621,20 @@ class LessonsBot:
                         lines.append("الجزء %d: أفضل نتيجة %d من %d (محاولات: %d)" % (p["id"], best, total, attempts))
                     else:
                         lines.append("الجزء %d: لم تختبر بعد" % p["id"])
+        for sub in self.subjects:
+            shown_head = False
+            for set_id, fs in sorted(self.final_sets.items()):
+                if fs["sid"] != sub["id"]:
+                    continue
+                res = self.store.results(chat_id, "F:" + set_id)
+                if 0 not in res:
+                    continue
+                if not shown_head:
+                    lines.append("\n%s، الاختبارات النهائية:" % sub["name"])
+                    shown_head = True
+                any_res = True
+                best, total, attempts = res[0]
+                lines.append("%s: أفضل نتيجة %d من %d (محاولات: %d)" % (fs["title"], best, total, attempts))
         if not any_res:
             lines.append("\nلم تجرِ أي اختبار بعد.")
         self.send(chat_id, "\n".join(lines), kb([[("المواد", "H")]]))
@@ -563,6 +693,14 @@ class LessonsBot:
                 self.ask(chat_id, f[1], int(f[2]), int(f[3]))
             elif k == "A":
                 notice = self.answer(chat_id, msg.get("message_id"), f[1], int(f[2]), int(f[3]), int(f[4]))
+            elif k == "FQ":
+                self.final_quizzes_menu(chat_id, f[1])
+            elif k == "FS":
+                self.start_final(chat_id, f[1])
+            elif k == "FN":
+                self.ask_final(chat_id, f[1], int(f[2]))
+            elif k == "FA":
+                notice = self.answer_final(chat_id, msg.get("message_id"), f[1], int(f[2]), int(f[3]))
         except (IndexError, ValueError, KeyError):
             notice = "خيار غير صالح"
         try:
