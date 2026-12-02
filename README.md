@@ -44,7 +44,7 @@ Spoken scripts for tafsir-1 are in `audio_scripts/tafsir-1/partN.txt` (made by `
 Add `content/lessons/<subject>-<n>.json` (same shape as `tafsir-1.json`), set its `file` in `catalog.json`, run `scripts/make_audio_scripts.py <file>`, add `audio/<id>/partN.ogg`.
 
 ## Final quizzes
-`content/final_quizzes.json` (806 questions) holds the optional final quizzes:
+`content/finals/<subject>.json` (7 files, 806 questions total) hold the optional final quizzes, one file per subject, each with:
 - `lessons`: one final quiz per lesson, keyed by lesson id (8-15 questions each).
 - `axes`: one quiz per axis. Axes group lessons that belong together (18 total): sarf-a1/a2, logic-a1/a2, arud-a1/a2, moroc-a1/a2/a3, crit-a1/a2, fr-a1 (الأسماء والمحددات 1-4), fr-a2 (الصفات والضمائر 5-8), fr-a3 (النصوص والرأي 9-10), tafsir-a1 (النشأة واللغة والشاهد 1-4), tafsir-a2 (الوجوه والطبري 5-8), tafsir-a3 (الرماني 9-10), tafsir-a4 (مسائل نافع 11-12).
 - `subjects`: one comprehensive quiz per subject (~15 questions).
