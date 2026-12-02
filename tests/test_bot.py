@@ -164,4 +164,68 @@ class TelegramClientTests(unittest.TestCase):
         body, ct = bot.Telegram._multipart({"chat_id": 1}, {"voice": p})
         self.assertIn(b'name="voice"; filename="a.ogg"', body); self.assertIn("boundary=", ct)
 
+
+def buttons(api):
+    return {r[0]["text"]: r[0]["callback_data"] for r in api.last_markup()["inline_keyboard"] for _ in [0]} | \
+        {x["text"]: x["callback_data"] for r in api.last_markup()["inline_keyboard"] for x in r}
+
+
+class NextPartTests(unittest.TestCase):
+    def test_next_walks_same_lesson_to_the_end_and_never_changes_lesson(self):
+        b, api, store, tmp = make()
+        lid = "arud-4"; parts = len(b.lessons[lid]["parts"]); self.assertGreater(parts, 2)
+        b.handle(cb("P:%s:1" % lid))
+        for n in range(1, parts):
+            btn = buttons(api)
+            self.assertEqual(btn["التالي"], "T:%s:%d" % (lid, n))  # same lesson, next part
+            b.handle(cb(btn["التالي"]))
+            self.assertIn("الجزء %d من %d" % (n + 1, parts), " ".join(api.texts()[-8:]))
+            self.assertEqual(store.get_position(1), (lid, n + 1))
+        btn = buttons(api)
+        self.assertNotIn("التالي", btn)  # last part: no next
+        b.handle(cb(btn["إنهاء الدرس"]))
+        self.assertIn("أنهيت جميع أجزاء درس", api.texts()[-1])
+        end = buttons(api)
+        # nothing on the completion screen jumps into another lesson
+        self.assertTrue(all(v.split(":")[0] in ("L", "S", "H") for v in end.values()))
+        self.assertTrue(all(v in ("L:%s" % lid, "H") or v.startswith("S:") for v in end.values()))
+
+    def test_next_never_crosses_lessons_even_from_stale_button(self):
+        b, api, store, tmp = make()
+        lid = "arud-4"; parts = len(b.lessons[lid]["parts"])
+        before = len(api.calls)
+        b.handle(cb("T:%s:%d" % (lid, parts)))
+        sent = " ".join(api.texts())
+        self.assertIn("أنهيت جميع أجزاء", sent)
+        self.assertNotIn("arud-5", " ".join(str(c) for c in api.calls[before:]))
+
+    def test_position_persists_resumes_and_resets(self):
+        b, api, store, tmp = make()
+        lid = "arud-4"; parts = len(b.lessons[lid]["parts"])
+        self.assertIsNone(store.get_position(1))
+        b.handle(cb("P:%s:2" % lid))
+        self.assertEqual(store.get_position(1), (lid, 2))
+        store2 = bot.Store(os.path.join(tmp, "t.db"))  # restart
+        self.assertEqual(store2.get_position(1), (lid, 2))
+        b.handle(msg("/start"))
+        self.assertIn("R", [r[0]["callback_data"] for r in api.last_markup()["inline_keyboard"]])
+        b.handle(cb("R"))
+        self.assertIn("الجزء 2 من %d" % parts, " ".join(api.texts()[-8:]))
+        b.handle(cb("T:%s:%d" % (lid, parts)))  # lesson completed -> reset
+        self.assertIsNone(store.get_position(1))
+        b.handle(msg("/start"))
+        self.assertNotIn("R", [r[0]["callback_data"] for r in api.last_markup()["inline_keyboard"]])
+        # only position data is stored for this flow: one row per user
+        b.handle(cb("P:%s:1" % lid)); b.handle(cb("P:arud-5:1"))
+        self.assertEqual(store.db.execute("SELECT count(*) FROM position").fetchone()[0], 1)
+
+    def test_quiz_flow_still_offers_same_lesson_next_part(self):
+        b, api, store, tmp = make()
+        b.handle(cb("Q:tafsir-1:1"))
+        q = b.lessons["tafsir-1"]["parts"][0]["quiz"]
+        for qi in range(len(q)):
+            b.handle(cb("A:tafsir-1:1:%d:%d" % (qi, q[qi]["answer"])))
+            if qi + 1 < len(q): b.handle(cb("N:tafsir-1:1:%d" % (qi + 1)))
+        self.assertEqual(buttons(api)["الجزء التالي"], "P:tafsir-1:2")
+
 if __name__ == "__main__": unittest.main()
