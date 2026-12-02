@@ -219,6 +219,30 @@ class NextPartTests(unittest.TestCase):
         b.handle(cb("P:%s:1" % lid)); b.handle(cb("P:arud-5:1"))
         self.assertEqual(store.db.execute("SELECT count(*) FROM position").fetchone()[0], 1)
 
+    def test_menu_unchanged_plus_prev_next(self):
+        b, api, store, tmp = make()
+        lid = "arud-4"; parts = len(b.lessons[lid]["parts"])
+        b.handle(cb("P:%s:1" % lid))
+        btn = buttons(api)
+        self.assertEqual(btn["ابدأ الاختبار"], "Q:%s:1" % lid)   # existing menu kept
+        self.assertEqual(btn["قائمة الدرس"], "L:%s" % lid)
+        self.assertEqual(btn["التالي"], "T:%s:1" % lid)
+        self.assertNotIn("السابق", btn)                            # part 1 has no previous
+        b.handle(cb(btn["التالي"]))
+        btn = buttons(api)
+        self.assertEqual((btn["السابق"], btn["التالي"]), ("V:%s:2" % lid, "T:%s:2" % lid))
+        self.assertEqual(btn["ابدأ الاختبار"], "Q:%s:2" % lid)
+        b.handle(cb(btn["السابق"]))                                # back to part 1, same lesson
+        self.assertIn("الجزء 1 من %d" % parts, " ".join(api.texts()[-8:]))
+        self.assertEqual(store.get_position(1), (lid, 1))
+        b.handle(cb("P:%s:%d" % (lid, parts)))
+        btn = buttons(api)
+        self.assertEqual(btn["السابق"], "V:%s:%d" % (lid, parts))
+        self.assertIn("إنهاء الدرس", btn)
+        self.assertEqual(btn["ابدأ الاختبار"], "Q:%s:%d" % (lid, parts))
+        b.handle(cb("V:%s:1" % lid))                               # stale prev on part 1: no jump
+        self.assertNotIn("arud-3", " ".join(str(c) for c in api.calls[-6:]))
+
     def test_quiz_flow_still_offers_same_lesson_next_part(self):
         b, api, store, tmp = make()
         b.handle(cb("Q:tafsir-1:1"))
