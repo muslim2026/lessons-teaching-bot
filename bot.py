@@ -360,11 +360,29 @@ class LessonsBot:
                 self.send_voice(chat_id, path)
         self.send(
             chat_id,
-            "إذا انتهيت من القراءة أو الاستماع، ابدأ الاختبار البسيط (%d أسئلة)، أو انتقل إلى الجزء التالي من الدرس." % len(part["quiz"]),
-            kb([[("ابدأ الاختبار", "Q:%s:%d" % (lid, n))],
-                [("التالي" if self.part_of(lesson, n + 1) else "إنهاء الدرس", "T:%s:%d" % (lid, n))],
-                [("قائمة الدرس", "L:%s" % lid)]]),
+            "إذا انتهيت من القراءة أو الاستماع، ابدأ الاختبار البسيط (%d أسئلة)." % len(part["quiz"]),
+            kb(self.part_buttons(lid, n)),
         )
+
+    def part_buttons(self, lid, n):
+        """The original menu (start quiz, lesson list) unchanged, plus «السابق»/«التالي»
+        for the previous/next PART of the same lesson."""
+        lesson = self.lesson_of(lid)
+        rows = [[("ابدأ الاختبار", "Q:%s:%d" % (lid, n))]]
+        nav = []
+        if self.part_of(lesson, n - 1):
+            nav.append(("السابق", "V:%s:%d" % (lid, n)))
+        nav.append(("التالي" if self.part_of(lesson, n + 1) else "إنهاء الدرس", "T:%s:%d" % (lid, n)))
+        rows.append(nav)
+        rows.append([("قائمة الدرس", "L:%s" % lid)])
+        return rows
+
+    def prev_part(self, chat_id, lid, n):
+        """«السابق»: the previous part of the SAME lesson (part 1 has none)."""
+        lesson = self.lesson_of(lid)
+        if not lesson or not self.part_of(lesson, n - 1):
+            return self.home(chat_id)
+        self.show_part(chat_id, lid, n - 1)
 
     def next_part(self, chat_id, lid, n):
         """«التالي»: the next part of the SAME lesson; after the last part, lesson completion.
@@ -535,6 +553,8 @@ class LessonsBot:
                 self.show_part(chat_id, f[1], int(f[2]))
             elif k == "T":
                 self.next_part(chat_id, f[1], int(f[2]))
+            elif k == "V":
+                self.prev_part(chat_id, f[1], int(f[2]))
             elif k == "R":
                 self.resume(chat_id)
             elif k == "Q":
