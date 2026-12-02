@@ -33,7 +33,7 @@ def cb(data, cid=1, mid=5): return {"callback_query": {"id": "q", "data": data, 
 
 class ContentTests(unittest.TestCase):
     def test_content_valid(self):
-        subjects, lessons = bot.load_catalog()
+        subjects, lessons, finals = bot.load_catalog()
         for l in lessons.values():
             self.assertTrue(l["parts"])
             for p in l["parts"]:
@@ -60,7 +60,7 @@ class FlowTests(unittest.TestCase):
         subj = [r[0]["callback_data"] for r in kbd if r[0]["callback_data"].startswith("S:")]
         self.assertEqual(subj, ["S:sarf", "S:logic", "S:arud", "S:moroc", "S:crit", "S:fr", "S:tafsir"])
     def test_catalog_counts(self):
-        subjects, lessons = bot.load_catalog()
+        subjects, lessons, finals = bot.load_catalog()
         self.assertEqual(sum(len(s["lessons"]) for s in subjects), 65)
         self.assertIn("tafsir-1", lessons)
     def test_every_lesson_reachable_in_any_order(self):
@@ -155,6 +155,107 @@ class FlowTests(unittest.TestCase):
             if qi < 2: b.handle(cb("N:tafsir-1:1:%d" % (qi + 1)))
         store2 = bot.Store(os.path.join(tmp, "t.db"))
         self.assertEqual(store2.results(1, "tafsir-1")[1][:2], (3, 3))
+
+
+class FinalQuizTests(unittest.TestCase):
+    def test_finals_content_valid(self):
+        subjects, lessons, finals = bot.load_catalog()
+        self.assertEqual(len(finals["lessons"]), 65)
+        self.assertEqual(len(finals["subjects"]), 7)
+        self.assertTrue(len(finals["axes"]) >= 10)
+        sets = list(finals["lessons"].items()) + [(a["id"], a) for a in finals["axes"]] + list(finals["subjects"].items())
+        seen = set()
+        for set_id, v in sets:
+            qs = v["questions"]
+            self.assertGreaterEqual(len(qs), 8, set_id)
+            for q in qs:
+                self.assertEqual(len(q["options"]), 4, set_id)
+                self.assertIn(q["answer"], range(4))
+                self.assertEqual(len(set(q["options"])), 4, set_id)
+                self.assertGreaterEqual(len(q["explain"]), 40, set_id)
+                lens = [len(o) for o in q["options"]]; a = q["answer"]
+                srt = sorted(lens)
+                self.assertFalse(lens[a] == srt[-1] and lens.count(srt[-1]) == 1 and srt[-1] - srt[-2] >= 10,
+                                 (set_id, q["q"][:40]))  # correct not guessable by length
+                key = q["q"].strip()[:80]
+                self.assertNotIn(key, seen)
+                seen.add(key)
+        for a in finals["axes"]:  # every axis groups ready lessons of its own subject
+            self.assertIn(a["subject"], [s["id"] for s in subjects])
+            for lid in a["lessons"]:
+                self.assertIn(lid, finals["lessons"])
+
+    def test_quizzes_menu_from_subject(self):
+        b, api, *_ = make()
+        b.handle(cb("S:tafsir"))
+        btn = buttons(api)
+        self.assertEqual(btn["اختبارات المادة النهائية"], "FQ:tafsir")
+        b.handle(cb("FQ:tafsir"))
+        kbd = api.last_markup()["inline_keyboard"]
+        data = [x["callback_data"] for r in kbd for x in r]
+        self.assertIn("FS:tafsir-1", data)   # one final per lesson
+        self.assertIn("FS:tafsir-a1", data)  # one per axis
+        self.assertIn("FS:tafsir", data)     # one per subject
+        self.assertEqual(sum(1 for d in data if d.startswith("FS:tafsir-")
+                             and not d.startswith("FS:tafsir-a")), 12)  # 12 lesson finals
+        self.assertEqual(sum(1 for d in data if d.startswith("FS:tafsir-a")), 4)  # 4 axes
+
+    def test_lesson_intro_offers_final_quiz(self):
+        b, api, *_ = make()
+        b.handle(cb("L:sarf-1"))
+        btn = buttons(api)
+        key = [k for k in btn if k.startswith("الاختبار النهائي")][0]
+        self.assertEqual(btn[key], "FS:sarf-1")
+
+    def test_full_final_quiz_flow(self):
+        b, api, store, tmp = make()
+        b.handle(cb("FS:sarf-1"))
+        qs = b.final_sets["sarf-1"]["questions"]
+        self.assertIn("سؤال 1 من %d" % len(qs), api.texts()[-1])
+        for qi, q in enumerate(qs):
+            rows = api.last_markup()["inline_keyboard"]
+            shown = [r[0]["text"] for r in rows]
+            self.assertEqual(sorted(shown), sorted(q["options"]))  # shuffled, nothing lost
+            good = [r for r in rows if r[0]["text"] == q["options"][q["answer"]]][0][0]["callback_data"]
+            self.assertTrue(good.startswith("FA:sarf-1:%d:" % qi))
+            b.handle(cb(good))
+            if qi + 1 < len(qs):
+                b.handle(cb("FN:sarf-1:%d" % (qi + 1)))
+        self.assertIn("ما شاء الله", api.texts()[-1])
+        self.assertEqual(store.results(1, "F:sarf-1")[0][:2], (len(qs), len(qs)))
+        b.handle(cb("FS:sarf-1"))  # retake allowed
+        self.assertIn("سؤال 1 من", api.texts()[-1])
+
+    def test_final_double_tap_and_bad_set(self):
+        b, api, store, _ = make()
+        b.handle(cb("FS:tafsir-a1"))
+        q = b.final_sets["tafsir-a1"]["questions"][0]
+        wrong = (q["answer"] + 1) % 4
+        b.handle(cb("FA:tafsir-a1:0:%d" % wrong))
+        self.assertTrue(any("ليست صحيحة" in t for t in api.texts()))
+        before = len(api.texts())
+        b.handle(cb("FA:tafsir-a1:0:%d" % q["answer"]))  # second tap ignored
+        self.assertEqual(len(api.texts()), before)
+        n = len(api.calls)
+        b.handle(cb("FS:zzz"))  # unknown set falls back home
+        self.assertIn("بوت الدروس", api.texts()[-1])
+
+    def test_axis_and_subject_quizzes_run(self):
+        b, api, store, _ = make()
+        for set_id in ("arud-a1", "fr"):
+            b.handle(cb("FS:" + set_id))
+            qs = b.final_sets[set_id]["questions"]
+            for qi, q in enumerate(qs):
+                b.handle(cb("FA:%s:%d:%d" % (set_id, qi, q["answer"])))
+                if qi + 1 < len(qs):
+                    b.handle(cb("FN:%s:%d" % (set_id, qi + 1)))
+            self.assertEqual(store.results(1, "F:" + set_id)[0][0], len(qs))
+        b.handle(msg("/progress"))
+        self.assertIn("الاختبارات النهائية", api.texts()[-1])
+
+    def test_final_callback_sizes(self):
+        for d in ("FA:tafsir-a1:9:3", "FN:tafsir-12:7", "FS:tafsir-a4"):
+            self.assertLess(len(d.encode()), 64)
 
 class TelegramClientTests(unittest.TestCase):
     def test_redact(self):
