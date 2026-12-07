@@ -61,7 +61,7 @@ class FlowTests(unittest.TestCase):
         self.assertEqual(subj, ["S:sarf", "S:logic", "S:arud", "S:moroc", "S:crit", "S:fr", "S:tafsir"])
     def test_catalog_counts(self):
         subjects, lessons, finals = bot.load_catalog()
-        self.assertEqual(sum(len(s["lessons"]) for s in subjects), 65)
+        self.assertEqual(sum(len(s["lessons"]) for s in subjects), 74)
         self.assertIn("tafsir-1", lessons)
     def test_every_lesson_reachable_in_any_order(self):
         b, api, *_ = make()
@@ -160,7 +160,7 @@ class FlowTests(unittest.TestCase):
 class FinalQuizTests(unittest.TestCase):
     def test_finals_content_valid(self):
         subjects, lessons, finals = bot.load_catalog()
-        self.assertEqual(len(finals["lessons"]), 65)
+        self.assertEqual(len(finals["lessons"]), 74)
         self.assertEqual(len(finals["subjects"]), 7)
         self.assertTrue(len(finals["axes"]) >= 10)
         sets = list(finals["lessons"].items()) + [(a["id"], a) for a in finals["axes"]] + list(finals["subjects"].items())
