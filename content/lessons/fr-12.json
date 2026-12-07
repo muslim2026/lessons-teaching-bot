@@ -1,0 +1,130 @@
+{
+ "id": "fr-12",
+ "subject": "fr",
+ "title": "الصفات: تأنيثها وأنواعها وصفات اللون",
+ "source": "اللغة الفرنسية — إضافات الدورة (pr lakhmour)، الأقسام المضافة إلى الملف التعليمي",
+ "intro": "في هذا الدرس: تأنيث الصفات بستة أنماط، ثم أنواع الصفة الثلاثة، ثم صفات اللون واتفاقها.",
+ "parts": [
+  {
+   "id": 1,
+   "title": "تأنيث الصفات بستة أنماط",
+   "paragraphs": [
+    "الصفة في الفرنسية تطابق الموصوف في الجنس والعدد، وتأنيثها يتبع ستة أنماط. النمط الأول هو القاعدة العامة: نضيف e إلى المذكر: grand تصير grande، وmarié تصير mariée، وoriginal تصير originale. النمط الثاني: ما انتهى بـ e يبقى كما هو: sévère تبقى sévère، وtimide تبقى timide. النمط الثالث: تغير النهاية: sportif تصير sportive، وsérieux تصير sérieuse، وmenteur تصير menteuse، وcalculateur تصير calculatrice. النمط الرابع: مضاعفة الحرف الأخير: canadien تصير canadienne، ومignon تصير mignonne، وintellectuel تصير intellectuelle.",
+    "النمط الخامس صوتي: الحرف الساكن غير المنطوق في المذكر مثل t وd وs يُنطق في المؤنث: grand تُنطق grande بدال مسموعة، وblond تصير blonde، وintelligent تصير intelligente. والنمط السادس حالات خاصة تحفظ: beau تصير belle، وnouveau تصير nouvelle، وvieux تصير vieille، وfou تصير folle، وfaux تصير fausse، وblanc تصير blanche، وsec تصير sèche، وlong تصير longue، وdoux تصير douce، وfrais تصير fraîche، وroux تصير rousse، وgros تصير grosse، وgrec تصير grecque.",
+    "والفائدة الصوتية المهمة: لاحقة e في المؤنث تُظهر الحرف الأخير المنطوق، فـ grand تُنطق بلا دال، وgrande تُنطق بالدال. وتمرين الدرس: حوّل الجملة إلى المؤنث: Lucien est timide et charmant تصير Lucienne est timide et charmante؛ لاحظ أن timide لم تتغير لأنها منتهية بـ e، وcharmant أخذت e فصارت charmante."
+   ],
+   "quiz": [
+    {
+     "q": "ما مؤنث الصفة intelligent؟",
+     "options": [
+      "intelligente",
+      "intelligents",
+      "intelligent"
+     ],
+     "answer": 0,
+     "explain": "القاعدة العامة: نضيف e، والحرف t الساكن يُنطق في المؤنث: intelligente. وأما الخيارات الخاطئة: «intelligents»: s علامة الجمع لا التأنيث. «intelligent»: الصفة لا تثبت هنا؛ الثبات للمنتهية بـ e مثل timide."
+    },
+    {
+     "q": "ما مؤنث beau؟",
+     "options": [
+      "belle",
+      "beaue",
+      "beaux"
+     ],
+     "answer": 0,
+     "explain": "beau من الحالات الخاصة: beau ← belle، مثل nouveau ← nouvelle. وأما الخيارات الخاطئة: «beaue»: لا تُضاف e مباشرة؛ هذه حالة خاصة تحفظ. «beaux»: beaux جمع مذكر، لا مؤنث مفرد."
+    },
+    {
+     "q": "ما مؤنث canadien؟",
+     "options": [
+      "canadienne",
+      "canadiene",
+      "canadien"
+     ],
+     "answer": 0,
+     "explain": "نمط المضاعفة: الحرف الأخير n يضاعف مع e: canadienne، مثل mignon ← mignonne. وأما الخيارات الخاطئة: «canadiene»: الكتابة الصحيحة بمضاعفة n لا بحرف واحد. «canadien»: canadien لا تنتهي بـ e فلا تثبت."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "أنواع الصفة الثلاثة",
+   "paragraphs": [
+    "الصفة كلمة تصف شخصًا أو شيئًا، وهي متغيرة تطابق الموصوف. وموضعها في الجملة ليس ثابتًا، ولها ثلاثة أنواع بحسب علاقتها بالموصوف. النوع الأول épithète أي النعت الملاصق: تتصل مباشرة بالاسم أو الضمير الذي تصفه، مثل: Des salles vastes، وLes grandes décisions. النوع الثاني attribut أي الخبر: تصف الفاعل بواسطة فعل حالة، مثل: Ce vase est beau، وElle semble malade، وIl devenait turbulent. النوع الثالث apposé أي المنفصلة: تُفصل عن الموصوف بفاصلة، مثل: Ce vase, même cassé, reste beau، وFâché, il paraît sincère.",
+    "وطريقة التمييز سهلة: إن وجدت فعل حالة بين الصفة والاسم فالصفة attribut خبر. وإن وجدت فاصلة فهي apposé منفصلة. وإن لصقت بالاسم مباشرة فهي épithète نعت. احفظ هذا المفتاح الثلاثي وسيمكنك تصنيف أي صفة تقابلها."
+   ],
+   "quiz": [
+    {
+     "q": "في جملة Ce vase est beau ما نوع الصفة beau؟",
+     "options": [
+      "attribut خبر",
+      "épithète نعت ملاصق",
+      "apposé منفصلة"
+     ],
+     "answer": 0,
+     "explain": "وجود فعل الحالة est بين الصفة والاسم يجعلها attribut. وأما الخيارات الخاطئة: «épithète نعت ملاصق»: النعت الملاصق يلصق بالاسم بلا فعل بينهما. «apposé منفصلة»: المنفصلة يفصلها عن الموصوف فاصلة، ولا فاصلة هنا."
+    },
+    {
+     "q": "في جملة Fâché, il paraît sincère ما نوع الصفة Fâché؟",
+     "options": [
+      "apposé منفصلة",
+      "attribut خبر",
+      "épithète نعت"
+     ],
+     "answer": 0,
+     "explain": "الفاصلة بعد Fâché تجعلها apposé منفصلة عن الموصوف. وأما الخيارات الخاطئة: «attribut خبر»: attribut تتصل بفعل حالة مباشرة لا بفاصلة. «épithète نعت»: épithète تلاصق الاسم بلا فاصلة."
+    },
+    {
+     "q": "في جملة Les grandes décisions ما نوع الصفة grandes؟",
+     "options": [
+      "épithète نعت ملاصق",
+      "attribut خبر",
+      "apposé منفصلة"
+     ],
+     "answer": 0,
+     "explain": "الصفة لاصقة بالاسم décisions مباشرة فهي épithète. وأما الخيارات الخاطئة: «attribut خبر»: لا فعل حالة بين الصفة والاسم فليست attribut. «apposé منفصلة»: لا فاصلة تفصلها فليست apposé."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "صفات اللون واتفاقها",
+   "paragraphs": [
+    "تُقسم صفات اللون إلى ثلاث فئات. الفئة الأولى: الألوان البسيطة، وهي تتفق مع الموصوف في الجنس والعدد: blanc وvert وrouge وgris وnoir وbleu وbeige وblond، فنقول une robe verte وdes murs blancs. الفئة الثانية: الألوان المركبة من كلمتين أو ثلاث، وهي ثابتة لا تتغير: brun foncé، وrose tendre، وbleu clair، وvert forêt، وbleu turquoise، فنقول des gants jaune paille وdes pantalons bleu marine بلا أي تغيير. الفئة الثالثة: الألوان المأخوذة من أسماء أشياء، وهي ثابتة أيضًا: cerise وcitron وcafé وframboise وabricot وmarron وkaki وcrème وolive وorange وpêche.",
+    "وللفئة الثالثة استثناءات تتفق رغم أنها مأخوذة من أسماء أشياء: rose وdoré وmauve وpourpre وviolet وécarlate، فهذه تتغير مع الموصوف عاديًا. ومن أمثلة الدرس: Entre les nuages noirs, le soleil glisse ses rayons jaune clair؛ لاحظ noirs اتفقت لأنها لون بسيط، وjaune clair بقيت ثابتة لأنها مركبة. وكذلك: Ses lèvres étaient rose lilas ثابتة لأنها مركبة، وDes yeux marron ثابتة لأن marron اسم شيء."
+   ],
+   "quiz": [
+    {
+     "q": "أي صفة لون تتفق مع الموصوف؟",
+     "options": [
+      "vert",
+      "marron",
+      "jaune paille"
+     ],
+     "answer": 0,
+     "explain": "vert لون بسيط فيتفق: une feuille verte، des murs verts. وأما الخيارات الخاطئة: «marron»: marron لون من اسم شيء فهو ثابت. «jaune paille»: jaune paille لون مركب فهو ثابت."
+    },
+    {
+     "q": "أكمل: des pantalons ...",
+     "options": [
+      "bleu marine",
+      "bleus marines",
+      "bleue marine"
+     ],
+     "answer": 0,
+     "explain": "اللون المركب ثابت بلا اتفاق: des pantalons bleu marine. وأما الخيارات الخاطئة: «bleus marines»: المركب لا يأخذ جمعًا ولا تأنيثًا. «bleue marine»: المركب لا يتأنث ولا يتفق."
+    },
+    {
+     "q": "أي لون مأخوذ من اسم شيء لكنه يتفق استثناءً؟",
+     "options": [
+      "rose",
+      "café",
+      "orange"
+     ],
+     "answer": 0,
+     "explain": "rose من استثناءات الفئة الثالثة التي تتفق، مثل doré وmauve وpourpre وviolet وécarlate. وأما الخيارات الخاطئة: «café»: café لون من اسم شيء وهو ثابت، ليس من الاستثناءات. «orange»: orange لون من اسم شيء وهو ثابت، ليس من الاستثناءات."
+    }
+   ]
+  }
+ ]
+}

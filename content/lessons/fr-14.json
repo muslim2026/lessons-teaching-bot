@@ -1,0 +1,91 @@
+{
+ "id": "fr-14",
+ "subject": "fr",
+ "title": "ظروف المكان ومفردات المدينة والظروف المتقابلة",
+ "source": "اللغة الفرنسية — إضافات الدورة (pr lakhmour)، الأقسام المضافة إلى الملف التعليمي",
+ "intro": "في هذا الدرس: ظروف المكان ومفردات المدينة، ثم avant وaprès وdevant وderrière.",
+ "parts": [
+  {
+   "id": 1,
+   "title": "ظروف المكان ومفردات المدينة",
+   "paragraphs": [
+    "نبدأ بأزواج ظروف المكان المتضادة: dedans أي في الداخل وتضادها dehors أي في الخارج، وici أي هنا وتضادها là-bas أي هناك، وprès أي قريب وتضادها loin أي بعيد. ومن تمرين الدرس: الشمس ساطعة إذن نلعب dehors في الخارج؛ وادخل dedans ولا تبق في الشارع فالمطر ينزل؛ والجو بارد فلا تبق dehors.",
+    "ثم مفردات المدينة: une mairie أي بلدية، وune église أي كنيسة، وune rue large أي شارع عريض وune rue étroite أي شارع ضيق، وun boulevard أي جادة وune avenue أي شارع كبير، وun citadin أي ابن المدينة وun villageois أي ابن القرية، وtourner à droite أي ينعطف يمينًا وtourner à gauche أي ينعطف يسارًا، وaller tout droit أي يذهب مباشرة إلى الأمام، وun bâtiment أي مبنى، وun embouteillage أي ازدحام مروري، وloin أي بعيد وnon loin أي غير بعيد.",
+    "وفي حوار الدرس بين ابن المدينة وابن القرية يسأل سائح عن الطريق إلى المحطة la gare، ويقارن المتحاوران: القرية هادئة وهواؤها نقي وأهلها كرماء، والمدينة حياتها أكثر نشاطًا وفيها كاتدرائيات ومصارف ومسارح وسينمات وحديقة عامة."
+   ],
+   "quiz": [
+    {
+     "q": "ما مضاد dedans؟",
+     "options": [
+      "dehors",
+      "ici",
+      "près"
+     ],
+     "answer": 0,
+     "explain": "dedans في الداخل وdehors في الخارج؛ زوج متضاد. وأما الخيارات الخاطئة: «ici»: ici هنا ومضادها là-bas هناك. «près»: près قريب ومضادها loin بعيد."
+    },
+    {
+     "q": "كيف تقول ينعطف يمينًا؟",
+     "options": [
+      "tourner à droite",
+      "tourner à gauche",
+      "aller tout droit"
+     ],
+     "answer": 0,
+     "explain": "droite يمين: tourner à droite. وأما الخيارات الخاطئة: «tourner à gauche»: gauche يسار: tourner à gauche. «aller tout droit»: aller tout droit أي يمضي مستقيمًا بلا انعطاف."
+    },
+    {
+     "q": "في حوار الدرس، عم يسأل السائح؟",
+     "options": [
+      "عن الطريق إلى المحطة la gare",
+      "عن طريق إلى المطار",
+      "عن فندق قريب"
+     ],
+     "answer": 0,
+     "explain": "السائح يسأل عن الطريق إلى la gare أي المحطة. وأما الخيارات الخاطئة: «عن طريق إلى المطار»: المطار غير مذكور في الحوار. «عن فندق قريب»: الفندق غير مذكور؛ السؤال عن المحطة."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "avant وaprès وdevant وderrière",
+   "paragraphs": [
+    "أربع كلمات تتقابل في الزمان والمكان: في الزمان avant أي قبل وتضادها après أي بعد، وفي المكان devant أي أمام وتضادها derrière أي خلف.",
+    "ومن الأمثلة: Je prends une douche avant d'aller me coucher أي آخذ دشًا قبل أن أنام. وAprès une journée de travail, il se sent très fatigué أي بعد يوم عمل يشعر بالتعب الشديد. وDevant l'école il y a un grand stade أي أمام المدرسة ملعب كبير. وDerrière le lycée il y a un grand bâtiment أي خلف الثانوية مبنى كبير.",
+    "وقاعدة نحوية مهمة: بعد avant نضع حرف الجر de ثم المصدر: avant de s'asseoir à table أي قبل الجلوس إلى المائدة. فاحفظ التقابل: avant للزمان قبل، وdevant للمكان أمام، ولا تخلط بينهما."
+   ],
+   "quiz": [
+    {
+     "q": "أي زوج يتقابل في المكان؟",
+     "options": [
+      "devant ≠ derrière",
+      "avant ≠ après",
+      "ici ≠ là-bas فقط في الزمان"
+     ],
+     "answer": 0,
+     "explain": "devant أمام وderrière خلف: تقابل مكاني. وأما الخيارات الخاطئة: «avant ≠ après»: avant وaprès تقابل زماني: قبل وبعد. «ici ≠ là-bas فقط في الزمان»: ici وlà-bas مكانيان لكن السؤال عن زوج الدرس الأساسي devant وderrière."
+    },
+    {
+     "q": "أكمل: Je prends une douche ... d'aller me coucher",
+     "options": [
+      "avant",
+      "après",
+      "devant"
+     ],
+     "answer": 0,
+     "explain": "قبل النوم: avant de + مصدر، والدش قبل النوم. وأما الخيارات الخاطئة: «après»: après بعد لا تناسب ترتيب الدش ثم النوم هنا. «devant»: devant مكانية أمام، لا زمانية."
+    },
+    {
+     "q": "ماذا يأتي بعد avant قبل المصدر؟",
+     "options": [
+      "de",
+      "à",
+      "pour"
+     ],
+     "answer": 0,
+     "explain": "القاعدة: avant de + مصدر: avant de s'asseoir à table. وأما الخيارات الخاطئة: «à»: à لا تأتي بعد avant في هذه الصيغة. «pour»: pour لا تأتي بعد avant في هذه الصيغة."
+    }
+   ]
+  }
+ ]
+}

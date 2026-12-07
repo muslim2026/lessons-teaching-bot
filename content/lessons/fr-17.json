@@ -1,0 +1,132 @@
+{
+ "id": "fr-17",
+ "subject": "fr",
+ "title": "ضميرا الوصل qui وque ونطق plus وصيغ TOUT",
+ "source": "اللغة الفرنسية — إضافات الدورة (pr lakhmour)، الأقسام المضافة إلى الملف التعليمي",
+ "intro": "في هذا الدرس: ضميرا الوصل qui وque، ثم نطق كلمة plus بأشكالها الثلاثة، ثم صيغ TOUT وأحكامها.",
+ "parts": [
+  {
+   "id": 1,
+   "title": "ضميرا الوصل qui وque",
+   "paragraphs": [
+    "القاعدة الأولى: ضميرا الوصل qui وque. الضمير qui يحل محل فاعل الجملة التالية، وعلامته أن يأتي بعده فعل مباشرة. أما que فيحل محل مفعول به، وعلامته أن يأتي بعده فاعل، ضميرًا كان أو اسمًا.",
+    "أمثلة الدرس: Je connais un homme qui est magicien أي أعرف رجلًا هو ساحر؛ هنا qui فاعل لأن بعدها الفعل est. وLes légumes que je préfère sont les aubergines أي الخضار التي أفضلها هي الباذنجان؛ هنا que مفعول لأن بعدها الفاعل je. وكذلك: J'aime les dessins que tu fais، وC'est une personne qui est très timide.",
+    "فالاختبار العملي بسيط: انظر ما الذي يلي ضمير الوصل؛ إن كان فعلًا فاختر qui، وإن كان فاعلًا من ضمير أو اسم فاختر que. بهذا المفتاح تحل كل جمل الوصل."
+   ],
+   "quiz": [
+    {
+     "q": "أكمل: Je connais un homme ... est magicien",
+     "options": [
+      "qui",
+      "que",
+      "quoi"
+     ],
+     "answer": 0,
+     "explain": "بعد الفراغ يأتي الفعل est مباشرة، فالضمير فاعل: qui. وأما الخيارات الخاطئة: «que»: que مفعول ويأتي بعدها فاعل لا فعل. «quoi»: ليس «quoi»؛ بل الصواب: qui."
+    },
+    {
+     "q": "أكمل: Les légumes ... je préfère sont les aubergines",
+     "options": [
+      "que",
+      "qui",
+      "dont"
+     ],
+     "answer": 0,
+     "explain": "بعد الفراغ يأتي الفاعل je، فالضمير مفعول: que. وأما الخيارات الخاطئة: «qui»: qui فاعل ويأتي بعدها فعل مباشرة. «dont»: dont لملحقات de وليست هنا."
+    },
+    {
+     "q": "ما اختبار التمييز بين qui وque؟",
+     "options": [
+      "انظر ما يلي الضمير: فعل ← qui، فاعل ← que",
+      "انظر جنس الاسم قبل الضمير",
+      "انظر طول الجملة"
+     ],
+     "answer": 0,
+     "explain": "المفتاح هو ما يلي الضمير مباشرة: فعل يعني فاعل qui، وضمير أو اسم يعني مفعول que. وأما الخيارات الخاطئة: «انظر جنس الاسم قبل الضمير»: الجنس لا يحدد الاختيار؛ الوظيفة النحوية هي المعيار. «انظر طول الجملة»: الطول لا علاقة له بالقاعدة."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "نطق كلمة plus بأشكالها الثلاثة",
+   "paragraphs": [
+    "كلمة plus تُنطق بثلاثة أشكال بحسب موقعها. الشكل الأول: بلا نطق حرف s، في حالتي النفي وقبل صفة أو ظرف يبدأ بحرف ساكن: Je n'en veux plus أي لم أعد أريد، وMoi non plus أي ولا أنا أيضًا، وIl est plus grand que moi أي هو أكبر مني.",
+    "الشكل الثاني: تُنطق s كأنها z، وهذا قبل صفة أو ظرف يبدأ بحرف علة، وهو ما يسمى الوصل liaison: Le dauphin est plus intelligent que le mouton، وPaul est plus habile.",
+    "الشكل الثالث: تُنطق s ساكنة واضحة في بقية الحالات: بعد الفعل، وفي plus de متبوعة باسم، وفي نهاية الجملة: Je dors plus que toi أي أنام أكثر منك، وUn peu plus, s'il vous plaît أي أكثر قليلًا من فضلك، وC'est un plus أي هذه ميزة إضافية، وIl a plus de travail أي عنده عمل أكثر. وتنبيه للعامية: في الكلام اليومي تُختصر ne...plus غالبًا إلى صوت واحد: Y en a p'us أي Il n'y en a plus."
+   ],
+   "quiz": [
+    {
+     "q": "متى لا يُنطق حرف s في plus؟",
+     "options": [
+      "في النفي وقبل صفة تبدأ بحرف ساكن",
+      "قبل حرف علة دائمًا",
+      "في نهاية الجملة دائمًا"
+     ],
+     "answer": 0,
+     "explain": "Je n'en veux plus وIl est plus grand que moi: s لا تُنطق. وأما الخيارات الخاطئة: «قبل حرف علة دائمًا»: قبل حرف العلة تُنطق z بالوصل. «في نهاية الجملة دائمًا»: في نهاية الجملة تُنطق s واضحة: Un peu plus."
+    },
+    {
+     "q": "كيف تُنطق plus في plus intelligent؟",
+     "options": [
+      "s تنطق z للوصل",
+      "بلا نطق s",
+      "s ساكنة واضحة"
+     ],
+     "answer": 0,
+     "explain": "قبل صفة تبدأ بحرف علة يحدث الوصل liaison فتُنطق z: plus intelligent. وأما الخيارات الخاطئة: «بلا نطق s»: إسقاط s يكون في النفي وقبل الساكن. «s ساكنة واضحة»: s الواضحة بعد الفعل وفي plus de ونهاية الجملة."
+    },
+    {
+     "q": "أي جملة تُنطق فيها s واضحة؟",
+     "options": [
+      "Il a plus de travail",
+      "Moi non plus",
+      "Il est plus grand que moi"
+     ],
+     "answer": 0,
+     "explain": "plus de + اسم: تُنطق s واضحة. وأما الخيارات الخاطئة: «Moi non plus»: في النفي non plus لا تُنطق s. «Il est plus grand que moi»: قبل صفة تبدأ بساكن grand لا تُنطق s."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "صيغ TOUT وأحكامها",
+   "paragraphs": [
+    "القاعدة الثالثة: صيغ tout. الدرس الأول الكتابة مع الأسماء: tout مع اسم مذكر مفرد: Il pleut tout le temps أي يمطر طوال الوقت. وtous مع اسم مذكر جمع: J'adore tous les livres. وtoute مع اسم مؤنث مفرد: Toute la fumée s'est dissipée. وtoutes مع اسم مؤنث جمع: Toutes mes affaires sont mouillées. وإذا لم يرافق tout اسمًا فهي tout دائمًا: On a tout compris.",
+    "والدرس الثاني الوظائف: بوصفها صفة بمعنى كامل أو وحيد تتفق: Toute la foule se leva أي الناس كلهم. وبوصفها محددًا بمعنى كل أو أي تتفق: Toute activité mérite considération، وTous les êtres humains. وبوصفها ظرفًا قبل صفة تبقى ثابتة غالبًا بمعنى تمامًا: Des chiens tout blancs، وDeux vestons tout neufs. لكن قبل صفة مؤنثة تبدأ بحرف ساكن أو h مشددة تتغير للتناغم: Ces roses toutes fleuries، وElles sont toutes honteuses. وبوصفها ضميرًا تكون tous: Tous sont heureux. واسمًا: le tout، كما في J'ai risqué le tout pour le tout.",
+    "فالخلاصة: قبل صفة مذكرة tout ثابتة دائمًا، وقبل صفة مؤنثة تبدأ بحرف علة أو h صامتة ثابتة أيضًا: tout aimables وtout heureuses، وقبل مؤنثة تبدأ بحرف ساكن تتفق: toutes fleuries."
+   ],
+   "quiz": [
+    {
+     "q": "أكمل: ... la fumée s'est dissipée",
+     "options": [
+      "Toute",
+      "Tout",
+      "Tous"
+     ],
+     "answer": 0,
+     "explain": "la fumée مؤنث مفرد: toute. وأما الخيارات الخاطئة: «Tout»: ليس «Tout»؛ بل الصواب: Toute. «Tous»: ليس «Tous»؛ بل الصواب: Toute."
+    },
+    {
+     "q": "أكمل: Elles sont ... honteuses",
+     "options": [
+      "toutes",
+      "tout",
+      "toute"
+     ],
+     "answer": 0,
+     "explain": "ظرف قبل صفة مؤنثة تبدأ بـ h مشددة: تتغير للتناغم toutes honteuses. وأما الخيارات الخاطئة: «tout»: tout ثابتة قبل صفة مذكرة أو مؤنثة بحرف علة أو h صامتة. «toute»: المفرد toute لا يوافق الجمع Elles."
+    },
+    {
+     "q": "متى تبقى tout ثابتة قبل صفة مؤنثة؟",
+     "options": [
+      "إذا بدأت الصفة بحرف علة أو h صامتة",
+      "إذا بدأت بحرف ساكن",
+      "لا تثبت أبدًا"
+     ],
+     "answer": 0,
+     "explain": "tout aimables وtout heureuses: ثابتة قبل علة أو h صامتة. وأما الخيارات الخاطئة: «إذا بدأت بحرف ساكن»: قبل الساكن تتفق: toutes fleuries. «لا تثبت أبدًا»: تثبت أيضًا قبل المذكر دائمًا."
+    }
+   ]
+  }
+ ]
+}
