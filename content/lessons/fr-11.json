@@ -1,0 +1,90 @@
+{
+ "id": "fr-11",
+ "subject": "fr",
+ "title": "المهن وتأنيث أسمائها والسؤال عن العمل",
+ "source": "اللغة الفرنسية — إضافات الدورة (pr lakhmour)، الأقسام المضافة إلى الملف التعليمي",
+ "intro": "في هذا الدرس: تأنيث أسماء المهن، ثم السؤال عن المهنة وحوار المقهى.",
+ "parts": [
+  {
+   "id": 1,
+   "title": "تأنيث أسماء المهن",
+   "paragraphs": [
+    "أهلًا بك في الدرس الأول من الإضافات: المهن وعالم العمل. في الفرنسية تتغير أغلب أسماء المهن بين المذكر والمؤنث، والقاعدة تتبع نهاية الاسم المذكر. فإذا انتهى المذكر بحرف ساكن أضفنا حرف e في المؤنث: un avocat تصير une avocate، وun étudiant تصير une étudiante. وإذا انتهى بـ eur- صارت euse-: un vendeur تصير une vendeuse، وun coiffeur تصير une coiffeuse. وإذا انتهى بـ teur- صارت trice-: un acteur تصير une actrice، وun directeur تصير une directrice. وإذا انتهى بـ ien- صارت ienne-: un pharmacien تصير une pharmacienne. وإذا انتهى بـ er- أو ier- صارت ère- أو ière-: un boulanger تصير une boulangère، وun infirmier تصير une infirmière. أما إذا انتهى الاسم أصلًا بحرف e فهو ثابت لا يتغير: un journaliste تبقى une journaliste، وun photographe تبقى une photographe.",
+    "وهناك استثناءات مهمة: un médecin يبقى une médecin في المؤنث، ولا نقول médecine لأنها اسم التخصص لا الشخص. وكلمة professeur يجوز تأنيثها professeure. وun chanteur تأنيثها une chanteuse. فاحفظ هذه الاستثناءات الثلاثة مع القواعد الست."
+   ],
+   "quiz": [
+    {
+     "q": "ما قاعدة تأنيث اسم المهنة المنتهي بحرف ساكن؟",
+     "options": [
+      "نضيف e: un avocat ← une avocate",
+      "نضيف s: un avocat ← une avocats",
+      "لا يتغير أبدًا"
+     ],
+     "answer": 0,
+     "explain": "القاعدة العامة: حرف ساكن في المذكر تلحقه e في المؤنث، مثل un étudiant ← une étudiante. وأما الخيارات الخاطئة: «نضيف s: un avocat ← une avocats»: s علامة الجمع لا التأنيث؛ التأنيث بإضافة e فقط. «لا يتغير أبدًا»: الثابت هو المنتهي بـ e أصلًا كـ journaliste، لا المنتهي بحرف ساكن."
+    },
+    {
+     "q": "ما مؤنث un directeur؟",
+     "options": [
+      "une directrice",
+      "une directeure",
+      "une directeur"
+     ],
+     "answer": 0,
+     "explain": "النهاية teur- تصير trice- في المؤنث: un acteur ← une actrice، un directeur ← une directrice. وأما الخيارات الخاطئة: «une directeure»: النهاية teur- لا تصير teure-؛ القاعدة trice-. «une directeur»: اسم المهنة هنا تغير لأنه لا ينتهي بـ e؛ الثبات للمنتهي بـ e مثل photographe."
+    },
+    {
+     "q": "أي جملة صحيحة لتأنيث médecin؟",
+     "options": [
+      "une médecin",
+      "une médecine",
+      "une médecinne"
+     ],
+     "answer": 0,
+     "explain": "médecin استثناء: يبقى كما هو في المؤنث، وmédecine اسم التخصص لا الشخص. وأما الخيارات الخاطئة: «une médecine»: médecine تعني الطب كتخصص ومهنة، لا المرأة الطبيبة. «une médecinne»: لا مضاعفة في هذه الكلمة؛ الاستثناء أنها ثابتة بلا تغيير."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "السؤال عن المهنة وحوار المقهى",
+   "paragraphs": [
+    "كيف نسأل عن المهنة؟ بالأسلوب المعتاد نقول: Qu'est-ce que vous faites dans la vie? وبأسلوب عامي: Tu fais quoi comme travail? وعن الغائب: Il fait quoi dans la vie? والجواب يكون بصيغتين: Il est médecin، أو C'est un professeur.",
+    "وهنا قاعدة الاختيار بين الصيغتين: نقول Il est أو Elle est متبوعة باسم المهنة بلا أداة، مثل: Il est pompier. أما إذا أردنا الأداة استعملنا C'est: C'est un dentiste، وC'est une serveuse. فاحفظ: ضمير شخصي بلا أداة، وC'est مع الأداة.",
+    "ونختم بحوار Au café: ثلاثة طلاب يتحدثون عن عملهم؛ إليف نادلة في بار، ومارتن نادل في مطعم، ومايكل لا يعمل لأن والديه يمولان دراسته، فأبوه صيدلي وأمه مديرة تجارية. ومن مفردات الحوار: gagner de l'argent أي يكسب المال، وfinancer ses études أي يمول دراسته، وun job étudiant أي عمل للطالب، وavoir le choix أي يكون له الخيار، وavoir de la chance أي يكون محظوظًا."
+   ],
+   "quiz": [
+    {
+     "q": "كيف تسأل عن المهنة بالأسلوب المعتاد؟",
+     "options": [
+      "Qu'est-ce que vous faites dans la vie ?",
+      "Tu fais quoi comme travail ?",
+      "Il fait quoi dans la vie ?"
+     ],
+     "answer": 0,
+     "explain": "هذه صيغة السؤال المعتادة بأسلوب مهذب بصيغة vous. وأما الخيارات الخاطئة: «Tu fais quoi comme travail ?»: هذه صيغة عامية بـ tu، وليست المعتادة الرسمية. «Il fait quoi dans la vie ?»: هذه تُسأل عن الغائب هو، لا عن المخاطب."
+    },
+    {
+     "q": "أي جواب صحيح؟",
+     "options": [
+      "Il est pompier",
+      "Il est un pompier",
+      "C'est pompier"
+     ],
+     "answer": 0,
+     "explain": "بعد Il est يأتي اسم المهنة بلا أداة: Il est pompier. وأما الخيارات الخاطئة: «Il est un pompier»: إذا أردت الأداة وجب C'est: C'est un pompier، لا Il est un. «C'est pompier»: C'est تلزم معها الأداة: C'est un dentiste، فلا تحذف un."
+    },
+    {
+     "q": "في حوار Au café لماذا لا يعمل مايكل؟",
+     "options": [
+      "لأن والديه يمولان دراسته",
+      "لأنه لا يجد عملًا",
+      "لأنه نادل في مطعم"
+     ],
+     "answer": 0,
+     "explain": "والداه يمولان دراسته؛ أبوه صيدلي وأمه مديرة تجارية. وأما الخيارات الخاطئة: «لأنه لا يجد عملًا»: الحوار يذكر التمويل سببًا لا عدم إيجاد العمل. «لأنه نادل في مطعم»: النادل في المطعم هو مارتن لا مايكل."
+    }
+   ]
+  }
+ ]
+}

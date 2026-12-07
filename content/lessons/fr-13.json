@@ -1,0 +1,132 @@
+{
+ "id": "fr-13",
+ "subject": "fr",
+ "title": "أفعال الحالة والفاعل واتفاق اسم المفعول",
+ "source": "اللغة الفرنسية — إضافات الدورة (pr lakhmour)، الأقسام المضافة إلى الملف التعليمي",
+ "intro": "في هذا الدرس: أفعال الحالة، ثم الفاعل واتفاق الفعل معه، ثم اتفاق اسم المفعول.",
+ "parts": [
+  {
+   "id": 1,
+   "title": "أفعال الحالة",
+   "paragraphs": [
+    "فعل الحالة يربط الفاعل بصفته أو وصفه، أي بالخبر attribut، فهو لا يدل على حدث بل على حال. وأهم أفعال الحالة: être أي يكون، وdevenir أي يصير، وredevenir، وrester وdemeurer أي يبقى، وsembler وparaître وapparaître وavoir l'air أي يبدو، وpasser pour أي يُعدّ، وse montrer وse révéler وs'avérer، وse trouver، وtomber، وêtre considéré comme، وcomposer وformer وconstituer وreprésenter أي يشكل، وservir de أي يعمل كـ، وحتى naître وvivre وmourir في بعض الاستعمالات.",
+    "والقاعدة العملية: كل ما يأتي بعد فعل الحالة هو صفة خبر تتفق مع الفاعل: Elle semble malade، وIl est devenu célèbre، وIls restent calmes. وتُعدّ الأفعال المبنية للمجهول بالضمائر الانعكاسية مثل s'appeler من أفعال الحالة أيضًا. فإذا رأيت فعلًا من هذه القائمة فاعلم أن ما بعده خبر يتبع الفاعل في الجنس والعدد."
+   ],
+   "quiz": [
+    {
+     "q": "ما وظيفة فعل الحالة؟",
+     "options": [
+      "يربط الفاعل بصفته أو خبره",
+      "يدل على حدث حركي",
+      "يربط المفعول بالفعل"
+     ],
+     "answer": 0,
+     "explain": "فعل الحالة لا يدل على حدث بل على حال، ويربط الفاعل بالخبر attribut. وأما الخيارات الخاطئة: «يدل على حدث حركي»: الحدث الحركي وظيفة الأفعال العادية لا أفعال الحالة. «يربط المفعول بالفعل»: المفعول لا يرتبط بفعل الحالة؛ الربط بين الفاعل وخبره."
+    },
+    {
+     "q": "أي فعل ليس من أفعال الحالة؟",
+     "options": [
+      "manger",
+      "sembler",
+      "devenir"
+     ],
+     "answer": 0,
+     "explain": "manger فعل حدث عادي، ليس من أفعال الحالة. وأما الخيارات الخاطئة: «sembler»: sembler أي يبدو، من أشهر أفعال الحالة. «devenir»: devenir أي يصير، من أفعال الحالة."
+    },
+    {
+     "q": "ما الذي يأتي بعد فعل الحالة؟",
+     "options": [
+      "صفة خبر تتفق مع الفاعل",
+      "مفعول به دائمًا",
+      "حرف جر لازم"
+     ],
+     "answer": 0,
+     "explain": "كل ما بعد فعل الحالة خبر: Elle semble malade، Ils restent calmes. وأما الخيارات الخاطئة: «مفعول به دائمًا»: فعل الحالة لا ينصب مفعولًا؛ ما بعده خبر. «حرف جر لازم»: لا يلزم حرف جر؛ الخبر يأتي مباشرة."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "الفاعل واتفاق الفعل معه",
+   "paragraphs": [
+    "الفاعل le sujet هو من يقوم بالفعل أو يقع عليه، ويُعرف بالسؤال Qui est-ce qui? للعاقل أو Qu'est-ce qui? لغير العاقل قبل الفعل. مثال: Le chat boit du lait، نسأل: Qui est-ce qui boit du lait? الجواب Le chat، فهو الفاعل. وقد يتأخر الفاعل بعد الفعل في الاستفهام بالانقلاب: Voulez-vous une glace?",
+    "وقاعدة الاتفاق: الفعل يتفق مع فاعله في الجنس والعدد: Les enfants chantent، وLe cheval et le mur sont blancs. وقد يكون للفاعل الواحد عدة أفعال: Les enfants chantent et dansent à la fête de l'école، وقد يجتمع فاعلان فيصير الفعل جمعًا: Les chats et les chiens ont quitté le village.",
+    "والحالة الصعبة: إذا اختلفت الأشخاص في الفاعلين فالمتكلم je يغلب المخاطب tu، والمخاطب يغلب الغائب il: Paul et toi restez، وPaul et moi restons، وPaul, toi et moi restons. وإذا عُطف الفاعلان بـ et أو ni أو comme أو avec فالفعل جمع، أما ou فهي اختيار بين اثنين فيبقى الفعل مفردًا: Le blanc et le noir me vont، وNi le blanc ni le noir ne me vont، وLe blanc ou le noir me va. وانتبه للفاصلة: Le blanc, avec le pull, me va بلا جمع لأن ما بين الفاصلتين اعتراضية.",
+    "ومن تمرين الدرس في وظيفة الكلمات: la peur, ce sentiment d'inquiétude بدل أو apposition، وفي جملة J'ai envoyé une lettre à mon client يكون à mon client مفعولًا غير مباشر."
+   ],
+   "quiz": [
+    {
+     "q": "بم يُعرف الفاعل؟",
+     "options": [
+      "بالسؤال Qui est-ce qui قبل الفعل",
+      "بالسؤال بعد الفعل دائمًا",
+      "بموضعه الأخير في الجملة"
+     ],
+     "answer": 0,
+     "explain": "نسأل Qui est-ce qui? للعاقل أو Qu'est-ce qui? لغير العاقل قبل الفعل: Le chat boit du lait ← Qui est-ce qui boit? وأما الخيارات الخاطئة: «بالسؤال بعد الفعل دائمًا»: السؤال يكون قبل الفعل لا بعده. «بموضعه الأخير في الجملة»: الفاعل يتقدم الفعل عادة وقد يتأخر في الانقلاب، وليس آخر الجملة دائمًا."
+    },
+    {
+     "q": "أكمل بقاعدة الأشخاص: Paul et moi ...",
+     "options": [
+      "restons",
+      "restez",
+      "reste"
+     ],
+     "answer": 0,
+     "explain": "المتكلم يغلب: Paul et moi restons بصيغة nous. وأما الخيارات الخاطئة: «restez»: restez للمخاطب vous؛ مع moi يغلب المتكلم. «reste»: reste مفرد غائب، والفاعل هنا مركب."
+    },
+    {
+     "q": "مع ou بين فاعلين يكون الفعل:",
+     "options": [
+      "مفردًا لأنها اختيار بين اثنين",
+      "جمعًا دائمًا",
+      "جمعًا إذا كانا مؤنثين"
+     ],
+     "answer": 0,
+     "explain": "Le blanc ou le noir me va: ou اختيار فالفعل مفرد. وأما الخيارات الخاطئة: «جمعًا دائمًا»: الجمع مع et وni وcomme وavec لا مع ou. «جمعًا إذا كانا مؤنثين»: الجمع مع et مهما كان الجنس، ومع ou يبقى مفردًا."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "اتفاق اسم المفعول",
+   "paragraphs": [
+    "اسم المفعول مع الفعل المساعد avoir قاعدته: يتفق في الجنس والعدد مع المفعول المباشر COD إذا جاء قبل الفعل، ويبقى ثابتًا إذا جاء بعده أو لم يوجد أصلًا. مثال الاتفاق: Ces fleurs, je les ai coupées، الضمير les مفعول مباشر متقدم فاتفق coupées. ومثال الثبات: J'ai coupé ces fleurs، المفعول متأخر فبقي coupé. وكذلك: La lettre que j'ai écrite est longue، اتفقت لأن que مفعول متقدم. وفي Nous avons été au spectacle لا يوجد مفعول مباشر فبقي été ثابتًا.",
+    "أما مع الفعل المساعد être فيتفق اسم المفعول مع الفاعل نفسه: Mes amis sont partis، وMes amies sont parties. وإذا استعمل اسم المفعول بلا مساعد بقيمة صفة اتفق مع الاسم الذي يصفه: Des fleurs séchées، وUn article vendu، وDes maisons ouvertes.",
+    "والأفعال التي تُصرَّف مع être في الأزمنة المركبة هي أفعال الحركة والتحول المشهورة: aller وvenir وrevenir وdevenir وarriver وpartir وentrer وrentrer وsortir وmonter وdescendre وtomber وrester وnaître وmourir وretourner وpasser، ومعها كل الأفعال الانعكاسية: se laver يصير je me suis lavé. وتنبيه: بعض هذه الأفعال إذا استعملت متعدية بمفعول صرفناها مع avoir، مثل descendre وsortir وmonter وpasser: Ils ont descendu la poubelle."
+   ],
+   "quiz": [
+    {
+     "q": "متى يتفق اسم المفعول مع avoir؟",
+     "options": [
+      "إذا تقدم المفعول المباشر على الفعل",
+      "إذا تأخر المفعول",
+      "دائمًا مع avoir"
+     ],
+     "answer": 0,
+     "explain": "Ces fleurs, je les ai coupées: المفعول les متقدم فاتفق اسم المفعول. وأما الخيارات الخاطئة: «إذا تأخر المفعول»: مع التأخر يبقى ثابتًا: J'ai coupé ces fleurs. «دائمًا مع avoir»: الاتفاق مشروط بتقدم المفعول المباشر، ليس دائمًا."
+    },
+    {
+     "q": "مع أي ضمير يتفق اسم المفعول في Mes amies sont parties؟",
+     "options": [
+      "مع الفاعل",
+      "مع المفعول المباشر",
+      "لا يتفق أبدًا"
+     ],
+     "answer": 0,
+     "explain": "مع être يتفق اسم المفعول مع الفاعل: Mes amies sont parties. وأما الخيارات الخاطئة: «مع المفعول المباشر»: قاعدة المفعول المتقدم خاصة بـ avoir لا être. «لا يتفق أبدًا»: الاتفاق مع الفاعل واجب مع être."
+    },
+    {
+     "q": "أي فعل يُصرَّف مع être في الأزمنة المركبة؟",
+     "options": [
+      "partir",
+      "manger",
+      "parler"
+     ],
+     "answer": 0,
+     "explain": "partir من أفعال الحركة والتحول المصروفة مع être. وأما الخيارات الخاطئة: «manger»: manger فعل عادي يُصرَّف مع avoir. «parler»: parler فعل عادي يُصرَّف مع avoir."
+    }
+   ]
+  }
+ ]
+}
