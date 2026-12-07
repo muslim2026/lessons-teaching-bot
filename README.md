@@ -3,22 +3,22 @@
 A ready Telegram bot (no AI at runtime) that teaches lessons in Arabic. For each lesson part it sends a full written explanation, the same explanation as a voice note, then a short easy quiz (3 questions) to check understanding. Everything is pre-written and packaged with the bot.
 
 ## Structure (free navigation)
-`/start` shows the 7 subjects (sarf, logic, arud, moroc, crit, fr, tafsir). Pick a subject to see all its lessons (65 in total, titles from the platform's quiz boxes), and open any lesson in any order. Inside a lesson, jump to any part. A part is: written explanation, voice explanation, 3-question quiz. Nothing forces an order.
+`/start` shows the 7 subjects (sarf, logic, arud, moroc, crit, fr, tafsir). Pick a subject to see all its lessons (74 in total, titles from the platform's quiz boxes), and open any lesson in any order. Inside a lesson, jump to any part. A part is: written explanation, voice explanation, 3-question quiz. Nothing forces an order.
 
-`content/catalog.json` lists subjects and lessons. All 65 lessons are ready: each has full content in `content/lessons/<id>.json` and voice files in `audio/<id>/`.
+`content/catalog.json` lists subjects and lessons. All 74 lessons are ready: each has full content in `content/lessons/<id>.json` and voice files in `audio/<id>/`.
 
 | Subject | Lessons | Parts | Quiz questions |
 |---|---|---|---|
 | sarf | 6 | 27 | 81 |
 | logic | 9 | 44 | 132 |
 | arud | 13 | 69 | 207 |
-| moroc | 9 | 60 | 180 |
+| moroc | 10 | 64 | 192 |
 | crit | 6 | 37 | 111 |
-| fr | 10 | 49 | 147 |
+| fr | 18 | 73 | 219 |
 | tafsir | 12 | 50 | 150 |
-| **Total** | **65** | **336** | **1008** |
+| **Total** | **74** | **364** | **1092** |
 
-397 voice files in total. A long part can have several audio files (`partN_1.ogg`, `partN_2.ogg`, ...), which the bot sends in order.
+425 voice files in total. A long part can have several audio files (`partN_1.ogg`, `partN_2.ogg`, ...), which the bot sends in order.
 
 ## What users see
 - Menu, subject page (🎧 ready, 🔜 being prepared, ✅ all parts tested), lesson page, parts.
@@ -44,9 +44,9 @@ Spoken scripts for tafsir-1 are in `audio_scripts/tafsir-1/partN.txt` (made by `
 Add `content/lessons/<subject>-<n>.json` (same shape as `tafsir-1.json`), set its `file` in `catalog.json`, run `scripts/make_audio_scripts.py <file>`, add `audio/<id>/partN.ogg`.
 
 ## Final quizzes
-`content/finals/<subject>.json` (7 files, 806 questions total) hold the optional final quizzes, one file per subject, each with:
+`content/finals/<subject>.json` (7 files, 914 questions total) hold the optional final quizzes, one file per subject, each with:
 - `lessons`: one final quiz per lesson, keyed by lesson id (8-15 questions each).
-- `axes`: one quiz per axis. Axes group lessons that belong together (18 total): sarf-a1/a2, logic-a1/a2, arud-a1/a2, moroc-a1/a2/a3, crit-a1/a2, fr-a1 (الأسماء والمحددات 1-4), fr-a2 (الصفات والضمائر 5-8), fr-a3 (النصوص والرأي 9-10), tafsir-a1 (النشأة واللغة والشاهد 1-4), tafsir-a2 (الوجوه والطبري 5-8), tafsir-a3 (الرماني 9-10), tafsir-a4 (مسائل نافع 11-12).
+- `axes`: one quiz per axis. Axes group lessons that belong together (20 total): sarf-a1/a2, logic-a1/a2, arud-a1/a2, moroc-a1/a2/a3, crit-a1/a2, fr-a1 (الأسماء والمحددات 1-4), fr-a2 (الصفات والضمائر 5-8), fr-a3 (النصوص والرأي 9-10), fr-a4 (الإضافات 11-18), moroc-a4 (الموشحات، الدرس 10), tafsir-a1 (النشأة واللغة والشاهد 1-4), tafsir-a2 (الوجوه والطبري 5-8), tafsir-a3 (الرماني 9-10), tafsir-a4 (مسائل نافع 11-12).
 - `subjects`: one comprehensive quiz per subject (~15 questions).
 
 Question shape: `{"q", "options": [4], "answer": int, "explain": str}`. Authoring rules (enforced by tests): 4 distinct length-balanced options (the correct one is never the uniquely longest by 10+ chars nor the uniquely shortest by 12+), an explanation of 40+ chars that also covers the wrong options, and no repeated questions across sets. Rule-subject questions (sarf, logic, arud, fr) are applied, and every answer is verified against the lesson sources.
