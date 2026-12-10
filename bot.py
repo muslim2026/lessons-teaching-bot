@@ -732,6 +732,8 @@ def run(token, data_dir):
     signal.signal(signal.SIGTERM, _stop)
     signal.signal(signal.SIGINT, _stop)
     offset, backoff = None, 1
+    recent_ids: set[int] = set()
+    recent_order: list[int] = []
     while not stop["v"]:
         try:
             params = {"timeout": 50, "allowed_updates": ["message", "callback_query"]}
@@ -745,11 +747,22 @@ def run(token, data_dir):
             backoff = min(backoff * 2, 60)
             continue
         for u in updates:
-            offset = u["update_id"] + 1
+            uid = u["update_id"]
+            if uid in recent_ids:
+                offset = uid + 1
+                continue
             try:
                 bot.handle(u)
-            except Exception as e:  # keep serving other users
+            except Exception as e:
+                # Do not advance the offset: Telegram redelivers this update, so a
+                # failed handler cannot silently drop a user's message.
                 log.error("handler error: %s", api._redact(e))
+                break
+            recent_ids.add(uid)
+            recent_order.append(uid)
+            if len(recent_order) > 2000:
+                recent_ids.discard(recent_order.pop(0))
+            offset = uid + 1
 
 
 def main():
